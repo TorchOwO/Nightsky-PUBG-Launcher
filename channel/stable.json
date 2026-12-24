@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "version": "mk10.1",
+  "minecraft": "1.20.1",
+  "forge": "47.4.10",
+  "news": "수송기 경로 표시 · 한글 닉네임 · 팀원 위치 공유 · 음성 아이콘 숨김",
+  "files": [
+    {
+      "path": "config/biggerstacks-client.toml",
+      "sha256": "e0339204399acca229cad4709bc0c430eba0bfc9353cb7c276af9a3791526e92",
+      "bytes": 417,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/e0339204399acca229cad4709bc0c430eba0bfc9353cb7c276af9a3791526e92.toml",
+      "default": true
+    },
+    {
+      "path": "config/koreanpatch.json5",
+      "sha256": "0b9f2cbe0343ff078bc1966257f6e30d5ef1a13b77e1ef4e19762d1dd4671dcc",
+      "bytes": 1513,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/0b9f2cbe0343ff078bc1966257f6e30d5ef1a13b77e1ef4e19762d1dd4671dcc.json5",
+      "default": true
+    },
+    {
+      "path": "config/lrtactical-client.toml",
+      "sha256": "4e6a04bad1226d0691f13d43adca9ba261c9237305f1f6757f08040a678b448e",
+      "bytes": 199,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/4e6a04bad1226d0691f13d43adca9ba261c9237305f1f6757f08040a678b448e.toml",
+      "default": true
+    },
+    {
+      "path": "config/playerrevive-client.json",
+      "sha256": "66afd32595b00de5d2837780a5866d600e296d9200a4e4fb1b6a2ef94693c909",
+      "bytes": 131,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/66afd32595b00de5d2837780a5866d600e296d9200a4e4fb1b6a2ef94693c909.json",
+      "default": true
+    },
+    {
+      "path": "config/tacz-client.toml",
+      "sha256": "cfade8d0738773673e50fb264f682aca60ca6f0203b9d5c3d54b4ac01392e670",
+      "bytes": 2320,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/cfade8d0738773673e50fb264f682aca60ca6f0203b9d5c3d54b4ac01392e670.toml",
+      "default": true
+    },
+    {
+      "path": "config/teamshudplus-client.toml",
+      "sha256": "fc95f40f659367801ef9974eb6465ff99654c8d631880941cd4e30097fda59db",
+      "bytes": 1443,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/fc95f40f659367801ef9974eb6465ff99654c8d631880941cd4e30097fda59db.toml",
+      "default": true
+    },
+    {
+      "path": "config/voicechat/voicechat-client.properties",
+      "sha256": "d72e562c2bb2ef97b0d13b1ec235b57ae75ccc7d59aa297eafd4148ae4b1c53f",
+      "bytes": 44,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/d72e562c2bb2ef97b0d13b1ec235b57ae75ccc7d59aa297eafd4148ae4b1c53f.properties",
+      "default": true
+    },
+    {
+      "path": "journeymap/config/5.10/journeymap.core.config",
+      "sha256": "699eb3efa5c858fdd0574b9f8001b8f768da336d915e189b40a6f1d270c84bac",
+      "bytes": 1871,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/699eb3efa5c858fdd0574b9f8001b8f768da336d915e189b40a6f1d270c84bac.config",
+      "default": true
+    },
+    {
+      "path": "journeymap/config/5.10/journeymap.fullmap.config",
+      "sha256": "a29f51e37d0dc491045d40569300a58318f8e8894c01900879af97e4429b29f8",
+      "bytes": 869,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/a29f51e37d0dc491045d40569300a58318f8e8894c01900879af97e4429b29f8.config",
+      "default": true
+    },
+    {
+      "path": "journeymap/config/5.10/journeymap.minimap.config",
+      "sha256": "51e596b9370b04f3e97c3ea4b42c822f27bbc288c8e9be5320d8a839d7709461",
+      "bytes": 1661,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/51e596b9370b04f3e97c3ea4b42c822f27bbc288c8e9be5320d8a839d7709461.config",
+      "default": true
+    },
+    {
+      "path": "journeymap/config/5.10/journeymap.minimap2.config",
+      "sha256": "a12036dd68f46f9c3b847a90c9ceb0e67e869d12608d5ca8906a6a6d06bcc2ef",
+      "bytes": 1663,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/a12036dd68f46f9c3b847a90c9ceb0e67e869d12608d5ca8906a6a6d06bcc2ef.config",
+      "default": true
+    },
+    {
+      "path": "mods/Connector-1.0.0-beta.47+1.20.1.jar",
+      "sha256": "44f7208f5384bc2b5da3957051c701e279d3f6c720b75582ec35274ea8f68cc5",
+      "bytes": 5043863,
+      "url": "https://edge.forgecdn.net/files/7241/800/Connector-1.0.0-beta.47%2b1.20.1.jar"
+    },
+    {
+      "path": "mods/CraftTweaker-forge-1.20.1-14.0.59.jar",
+      "sha256": "bb6754186aae52ec2bd8abfc42da4fc4c6f95724163b6ed32a2bcac2ec3c3364",
+      "bytes": 3269064,
+      "url": "https://edge.forgecdn.net/files/6914/10/CraftTweaker-forge-1.20.1-14.0.59.jar"
+    },
+    {
+      "path": "mods/CreativeCore_FORGE_v2.12.32_mc1.20.1.jar",
+      "sha256": "3d2271f7d9d2e32fca46d19f3b6ab4372d30e0ea3eb26c809c23366e8d503e16",
+      "bytes": 1158417,
+      "url": "https://edge.forgecdn.net/files/6383/884/CreativeCore_FORGE_v2.12.32_mc1.20.1.jar"
+    },
+    {
+      "path": "mods/DistantHorizons-2.4.5-b-1.20.1-fabric-forge.jar",
+      "sha256": "e29c5d6a47ce40ec174f96104ac3639605de30e3811b39907de7070feb230cc2",
+      "bytes": 25378978,
+      "url": "https://edge.forgecdn.net/files/7375/280/DistantHorizons-2.4.5-b-1.20.1-fabric-forge.jar"
+    },
+    {
+      "path": "mods/FallingTree-1.20.1-4.3.4.jar",
+      "sha256": "5fb64717c368c2759e768873424a46ee5c40076600feadaac5403ca197aebe0f",
+      "bytes": 420179,
+      "url": "https://edge.forgecdn.net/files/5010/620/FallingTree-1.20.1-4.3.4.jar"
+    },
+    {
+      "path": "mods/JourneyMap-Teams-forge-1.20.1-1.1.3.jar",
+      "sha256": "c590961836c5a0e1f4313d8260f98ba869b129c6ee49036c765b57b325f12782",
+      "bytes": 216584,
+      "url": "https://edge.forgecdn.net/files/6833/646/JourneyMap-Teams-forge-1.20.1-1.1.3.jar"
+    },
+    {
+      "path": "mods/LuckPerms-Forge-5.4.102.jar",
+      "sha256": "935beff65a4d248880e004ccb5fc2f1cc5d63d3f24870ff8d472cbefa31016da",
+      "bytes": 1398478,
+      "url": "https://edge.forgecdn.net/files/4738/950/LuckPerms-Forge-5.4.102.jar"
+    },
+    {
+      "path": "mods/PlayerRevive_FORGE_v2.0.31_mc1.20.1.jar",
+      "sha256": "beeb560232c8ee691ea446d53194358902eed8ed38d198515906ac724bdde1fb",
+      "bytes": 5298162,
+      "url": "https://edge.forgecdn.net/files/6048/921/PlayerRevive_FORGE_v2.0.31_mc1.20.1.jar"
+    },
+    {
+      "path": "mods/TeamsHUDPlus-forge-1.20.1-1.6.0.jar",
+      "sha256": "7bb35904933b288f0d8b325af7f4a79f8d7001c497df58da5c92975981943d57",
+      "bytes": 164906,
+      "url": "https://edge.forgecdn.net/files/7320/970/TeamsHUDPlus-forge-1.20.1-1.6.0.jar"
+    },
+    {
+      "path": "mods/architectury-9.2.14-forge.jar",
+      "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af",
+      "bytes": 580602,
+      "url": "https://edge.forgecdn.net/files/5137/938/architectury-9.2.14-forge.jar"
+    },
+    {
+      "path": "mods/biggerstacks-1.20.1-1.0.5-all.jar",
+      "sha256": "2050480898e0d51f9980745a591f0f44a16879f91da86bca9470c8b9a74d4f57",
+      "bytes": 706369,
+      "url": "https://edge.forgecdn.net/files/7423/694/biggerstacks-1.20.1-1.0.5-all.jar"
+    },
+    {
+      "path": "mods/cloth-config-11.1.136-forge.jar",
+      "sha256": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2",
+      "bytes": 1181413,
+      "url": "https://edge.forgecdn.net/files/5729/105/cloth-config-11.1.136-forge.jar"
+    },
+    {
+      "path": "mods/corpse-forge-1.20.1-1.0.23.jar",
+      "sha256": "8d77c5fc8dc981c750a8e66d4665f055457f748f0ce49a303d9bc50347bdbf7c",
+      "bytes": 245644,
+      "url": "https://edge.forgecdn.net/files/7018/272/corpse-forge-1.20.1-1.0.23.jar"
+    },
+    {
+      "path": "mods/embeddium-0.3.31+mc1.20.1.jar",
+      "sha256": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb",
+      "bytes": 1320675,
+      "url": "https://edge.forgecdn.net/files/5681/725/embeddium-0.3.31%2bmc1.20.1.jar"
+    },
+    {
+      "path": "mods/fabric-api-0.92.6+1.11.14+1.20.1.jar",
+      "sha256": "9b140af437581d32e5ee17d20f8fe882000e6a34cba85c152ae5bccc9570cc03",
+      "bytes": 3065813,
+      "url": "https://edge.forgecdn.net/files/6885/853/fabric-api-0.92.6%2b1.11.14%2b1.20.1.jar"
+    },
+    {
+      "path": "mods/ferritecore-6.0.1-forge.jar",
+      "sha256": "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54",
+      "bytes": 123034,
+      "url": "https://edge.forgecdn.net/files/4810/975/ferritecore-6.0.1-forge.jar"
+    },
+    {
+      "path": "mods/incontrol-1.20-9.4.5.jar",
+      "sha256": "a983ff0816f10502999594cecbe5eb4efe18811a7e487b1e8111ad66be168757",
+      "bytes": 361877,
+      "url": "https://edge.forgecdn.net/files/7319/542/incontrol-1.20-9.4.5.jar"
+    },
+    {
+      "path": "mods/jei-1.20.1-forge-15.20.0.112.jar",
+      "sha256": "2d3a86f503dbde51afa5142951525c37e227016ce8d9e7dfd10bbdd9233f0204",
+      "bytes": 1385600,
+      "url": "https://edge.forgecdn.net/files/6600/311/jei-1.20.1-forge-15.20.0.112.jar"
+    },
+    {
+      "path": "mods/jmvworldborder-1.0.1.jar",
+      "sha256": "74511336252bf4a6e05002d772802feffd9a7a9e951c305f427316b07f228f6b",
+      "bytes": 90142,
+      "url": "https://edge.forgecdn.net/files/7441/891/jmvworldborder-1.0.1.jar"
+    },
+    {
+      "path": "mods/journeymap-1.20.1-5.10.3-forge.jar",
+      "sha256": "8b2679b7b4881e0aa430fd24345ea446de919faf8a45bd2a71d37c7e8ff6ae1e",
+      "bytes": 7160405,
+      "url": "https://edge.forgecdn.net/files/5789/363/journeymap-1.20.1-5.10.3-forge.jar"
+    },
+    {
+      "path": "mods/koreanpatch-forge-1.9.5+mc1.20.1.jar",
+      "sha256": "b15b1e28ab8f3dc0df43fc1eb6d71fcee71d0ebbe3cd8045884c9c2ab1c41f12",
+      "bytes": 316542,
+      "url": "https://cdn.modrinth.com/data/qyulnpBL/versions/gCloDvpN/koreanpatch-forge-1.9.5%2Bmc1.20.1.jar"
+    },
+    {
+      "path": "mods/kubejs-forge-2001.6.5-build.16.jar",
+      "sha256": "3de6b7267d3aab981848ed54d3afe7edf20532fa4060631fd6fffcd99ac5f3d5",
+      "bytes": 1654660,
+      "url": "https://edge.forgecdn.net/files/5853/326/kubejs-forge-2001.6.5-build.16.jar"
+    },
+    {
+      "path": "mods/lrtactical-1.20.1-0.3.0.jar",
+      "sha256": "98c86c584d56adba158343edf9090d18bf86bb6a06dc54488bbfdd183d0a2556",
+      "bytes": 5193935,
+      "url": "https://edge.forgecdn.net/files/6751/92/lrtactical-1.20.1-0.3.0.jar"
+    },
+    {
+      "path": "mods/mk11-nicknames-forge-1.20.1-1.1.0.jar",
+      "sha256": "29a6bea77664d4a065f854525964e1fea03d10810d885d458289b0fc02416c52",
+      "bytes": 26601,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/29a6bea77664d4a065f854525964e1fea03d10810d885d458289b0fc02416c52.jar"
+    },
+    {
+      "path": "mods/mk11-voiceguard-forge-1.20.1-1.0.0.jar",
+      "sha256": "12187391c8fc1d29a0e121e79c0fe866527f4811be686a5dffb3d3efe83553ef",
+      "bytes": 4736,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/12187391c8fc1d29a0e121e79c0fe866527f4811be686a5dffb3d3efe83553ef.jar"
+    },
+    {
+      "path": "mods/modernfix-forge-5.26.2+mc1.20.1.jar",
+      "sha256": "e9f00f787a78a976b8493eafeee63ff08fadb31bcb0a1e938d7b940d17ac70ae",
+      "bytes": 826829,
+      "url": "https://edge.forgecdn.net/files/7515/215/modernfix-forge-5.26.2%2bmc1.20.1.jar"
+    },
+    {
+      "path": "mods/oculus-mc1.20.1-1.8.0.jar",
+      "sha256": "0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef",
+      "bytes": 2851119,
+      "url": "https://edge.forgecdn.net/files/6020/952/oculus-mc1.20.1-1.8.0.jar"
+    },
+    {
+      "path": "mods/pubgflight-forge-1.20.1-1.3.0.jar",
+      "sha256": "e40b2021564d052af6e0219019d81081632a5909e0ebc5e20f7c1a2233b273ea",
+      "bytes": 93576,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/e40b2021564d052af6e0219019d81081632a5909e0ebc5e20f7c1a2233b273ea.jar"
+    },
+    {
+      "path": "mods/rhino-forge-2001.2.3-build.10.jar",
+      "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6",
+      "bytes": 1798244,
+      "url": "https://edge.forgecdn.net/files/6186/971/rhino-forge-2001.2.3-build.10.jar"
+    },
+    {
+      "path": "mods/tacz-1.20.1-1.1.7-release.jar",
+      "sha256": "b10c62ae36931b1c221fa0983ea7ca15fb59894e6eaba9baccb403a0144e5443",
+      "bytes": 52403127,
+      "url": "https://edge.forgecdn.net/files/7278/3/tacz-1.20.1-1.1.7-release.jar"
+    },
+    {
+      "path": "mods/voicechat-forge-1.20.1-2.6.10.jar",
+      "sha256": "529d45db7f3608801a935b3b740feada3e44f803df668cd80139eb9f4f812e16",
+      "bytes": 4892021,
+      "url": "https://edge.forgecdn.net/files/7361/216/voicechat-forge-1.20.1-2.6.10.jar"
+    }
+  ]
+}

@@ -4,3 +4,7 @@
 /target/
 /logs/
 /dist/
+/.work/
+/build-resources/*.ico
+/preview.png
+
