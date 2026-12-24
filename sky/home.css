@@ -1,0 +1,79 @@
+@font-face{font-family:Sky;src:url(../app/assets/fonts/Pretendard-Medium.ttf);font-weight:500}
+@font-face{font-family:Sky;src:url(../app/assets/fonts/Pretendard-Bold.ttf);font-weight:700}
+@font-face{font-family:Sky;src:url(../app/assets/fonts/Pretendard-Black.ttf);font-weight:900}
+:root{color-scheme:dark;--gold:#ffce71;--muted:#a2afca;--edge:5.4vw}
+*{box-sizing:border-box}
+body{background:#0b1120;color:#f5f7ff;margin:0;display:flex;flex-direction:column;height:100vh;font:500 15px Sky,"Malgun Gothic",sans-serif;user-select:none;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:transparent;cursor:pointer;border:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;transition:background-color .15s,opacity .15s,filter .15s}
+button:hover{color:white;filter:brightness(1.09)}
+button:focus-visible,input:focus-visible{outline:2px solid #ffe293;outline-offset:4px}
+button:disabled{cursor:default;opacity:.56;filter:none}
+[hidden]{display:none!important}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{position:relative;flex:1;isolation:isolate}
+canvas{width:100%;height:100%;position:absolute;inset:0;z-index:-1;pointer-events:none}
+header,.logo,.bar,.eyebrow,#chips,.utilities,footer{display:flex;align-items:center}
+header{height:78px;-webkit-app-region:drag;padding:0 24px 0 35px}
+header button{ -webkit-app-region:no-drag}
+.logo{font:900 16px Sky;letter-spacing:2px;margin-right:auto;gap:7px}
+.logo img{margin-right:5px}
+.logo span{font-size:12px;color:#a5b2d1;letter-spacing:2.4px;font-weight:700}
+.icon{height:37px;width:37px;border-radius:8px;color:#dae4fa}
+.icon:hover,#account:hover,.utilities button:hover{background:#ffffff14}
+#close:hover{background:#bc4052}
+header em{height:17px;border-left:1px solid #ffffff32;margin:0 11px}
+#account{font-size:14px;height:35px;padding:0 14px;border-radius:8px;border:1px solid #acbde338;background:#101a3659;margin-right:12px}
+.ms{display:block;width:6px;height:6px;margin:-7px 7px 0 0;background:#f66136;box-shadow:7px 0 #80bf16,0 7px #10a3ed,7px 7px #ffbd00}
+article{position:absolute;left:var(--edge);top:49%;transform:translateY(-50%)}
+.eyebrow{font-size:clamp(12px,1.22vw,17px);font-weight:700;color:var(--gold);letter-spacing:.222em;gap:13px}
+.eyebrow b{width:4px;height:4px;background:currentColor;transform:rotate(45deg)}
+h1{margin:14px 0 20px -4px;font-size:clamp(72px,8.3vw,114px);line-height:1.07;letter-spacing:-.064em;font-weight:900;text-shadow:0 6px 32px #02061c63;color:#fffefa;white-space:nowrap}
+#server{gap:11px;color:#c9d7f0;font-size:15px;min-height:34px}
+#server strong{color:white;font-size:16px;letter-spacing:.05em}
+#server svg{width:16px;opacity:.7}
+.led{display:block;background:#acbad6;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #b4bdcd1e;margin:0 2px 0 4px}
+.on .led{background:#77f2b0;box-shadow:0 0 10px #36ec946b,0 0 0 4px #62ffac21}
+.off .led{background:#ff966d;box-shadow:0 0 0 4px #ffae771e}
+#chips,.utilities{position:absolute;bottom:24px;gap:16px;font-size:14px;height:34px}
+#chips{left:var(--edge);color:#b8c5df}
+#chips b{color:#e6ecf9;margin-left:3px}
+#chips i{height:12px;border-right:1px solid #ffffff38}
+.utilities{right:calc(var(--edge) - 10px);gap:4px}
+.utilities button{padding:8px 11px;border-radius:8px;color:#e2e9fc;font-size:14px}
+.utilities svg{width:17px;height:17px}
+footer{height:clamp(146px,23vh,190px);background:linear-gradient(109deg,#0d162b,#0c1425 66%,#121c31);position:relative;border-top:1px solid #8ba3db25;justify-content:space-between;padding:0 var(--edge);gap:28px}
+progress{position:absolute;top:-2px;left:0;width:100%;height:3px;border:0;appearance:none}
+progress::-webkit-progress-bar{background:#3d4961}
+progress::-webkit-progress-value{background:var(--gold);transition:width .2s}
+.news{min-width:0;line-height:1.45}
+#newsTitle{color:#ffffff;font-size:18px;letter-spacing:-.025em;font-weight:700;display:flex;align-items:center;gap:12px}
+#pack{font-size:12px;background:#779bf51f;color:#b4cbff;padding:3px 7px;border-radius:5px;letter-spacing:.04em}
+#pack:empty,#hint:empty,#prefError:empty{display:none}
+p{margin:0}
+#news{color:#c1cde4;font-size:15px;margin-top:9px;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#hint{margin-top:5px;font-size:13px;color:var(--muted)}
+.go{position:relative}
+#play,.gold{color:#211903;background:linear-gradient(105deg,#ffdb8c,#ffbb4a);border-radius:11px;font-weight:900}
+#play{width:clamp(221px,24vw,340px);height:clamp(68px,11.3vh,94px);font-size:27px;letter-spacing:-.04em;gap:13px;box-shadow:inset 0 1px 0 #ffecb5,0 5px 35px #ffb74915}
+#play:active,.gold:active{transform:translateY(2px)}
+#play svg{stroke:none;fill:currentColor;width:21px;height:21px}
+#upgrade{position:absolute;top:calc(100% + 9px);left:0;width:100%;color:var(--gold);font-size:13px}
+dialog{width:435px;border-radius:17px;box-shadow:0 20px 70px #0008;background:#121c33;border:1px solid #c9dbff27;color:inherit;padding:27px 30px 28px}
+dialog::backdrop{background:#030815ab;backdrop-filter:blur(7px)}
+.bar{justify-content:space-between}
+h2{font-size:23px;letter-spacing:-.04em;margin:0}
+.bar .icon{font-size:28px;margin-right:-8px}
+label{display:flex;justify-content:space-between;font-weight:700;margin:24px 0 11px}
+input{width:100%;margin:0;accent-color:var(--gold)}
+input[type=text]{background:#080f1e;border:1px solid #7083ae74;border-radius:7px;height:45px;padding:0 13px;user-select:text}
+input::placeholder{color:#8a99b6}
+output{color:var(--gold)}
+small{font-size:13px;line-height:1.5;color:#a6b5d0;display:block;margin-top:8px}
+.bottom{padding-top:21px;border-top:1px solid #ffffff18;margin-top:26px}
+.bottom small{margin:0}
+.gold{min-width:105px;height:43px;font-weight:700;font-size:16px;padding:0 16px;border-radius:8px}
+#prefError{margin-top:15px;color:#ffb79f;font-size:14px}
+#explain{white-space:pre-line;color:#c6d2eb;margin:20px 0 24px;line-height:1.7;word-break:keep-all}
+#authAction{float:right}
+@media(max-width:975px){.utilities{gap:0} #chips{gap:12px} #news{font-size:14px}}

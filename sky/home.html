@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>밤하늘 배그</title>
+  <link rel="stylesheet" href="home.css">
+  <script defer src="landscape.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body>
+  <main>
+    <canvas id="night" aria-hidden="true"></canvas>
+    <header>
+      <div class="logo"><img src="mark.svg" width="35" alt="">NIGHTSKY <span>LAUNCHER</span></div>
+      <button id="account"><i class="ms"></i><span id="user">Microsoft 계정</span></button>
+      <button id="settings" class="icon" aria-label="설정" title="설정"><svg viewBox="0 0 24 24"><path d="M9.5 3 10 1.9h4L14.8 4l2 .9 2.2-.7 2 3.4-1.6 1.9v4.8l1.6 2-2 3.4-2.3-.7-2 .9L14 22h-4l-.8-2.1-2-.9-2.2.7-2-3.4 1.6-1.9V9.6L3 7.7l2-3.4 2.2.7 2-.9z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+      <em></em>
+      <button id="min" class="icon" aria-label="최소화" title="최소화"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="close" class="icon" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </header>
+    <article>
+      <div class="eyebrow">MINECRAFT <b></b> BATTLE ROYALE</div>
+      <h1>밤하늘 배그</h1>
+      <button id="server" title="서버 상태 새로 고침"><span class="led"></span><strong>MK11</strong><span id="online">서버 확인 중</span><svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1 0 8m0-13v6h6"/></svg></button>
+    </article>
+    <div id="chips"><span>Minecraft <b>1.20.1</b></span><i></i><span>Forge <b>47.4.10</b></span><i></i><span id="count">mk10</span></div>
+    <div class="utilities">
+      <button id="verify" title="Java, Forge와 모드 파일 설치 또는 복구"><svg viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>파일 검사</button>
+      <button id="folder" title="게임 폴더 열기"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM3 10h18"/></svg>게임 폴더</button>
+    </div>
+  </main>
+  <footer>
+    <progress id="meter" value="0" max="100" hidden></progress>
+    <div class="news" aria-live="polite">
+      <div id="newsTitle"><span id="headline">업데이트 소식</span><span id="pack"></span></div>
+      <p id="news">GitHub에서 최신 모드팩을 확인하고 있어요.</p>
+      <p id="hint"></p>
+    </div>
+    <div class="go">
+      <button type="button" id="play"><svg viewBox="0 0 24 24"><path d="M5 3q0-2 2-1l15 9q1.5 1 0 2l-15 9q-2 1-2-1Z"/></svg><span id="playText">플레이</span></button>
+      <button id="upgrade" hidden>런처 업데이트</button>
+    </div>
+  </footer>
+  <dialog id="preferences">
+    <form id="prefs">
+      <div class="bar"><h2>런처 설정</h2><button type="button" data-back class="icon" aria-label="닫기">×</button></div>
+      <label for="host">mk11 서버 주소</label>
+      <input id="host" type="text" maxlength="258" autocomplete="off" spellcheck="false" placeholder="play.example.com:25565">
+      <small>처음 한 번 저장하면 플레이할 때 이 서버에 접속합니다.</small>
+      <label for="memory">게임 메모리 <output id="mem"></output></label>
+      <input id="memory" type="range" min="4" max="16" step="1" value="6">
+      <small>일반적인 환경에서는 6GB를 권장합니다.</small>
+      <p id="prefError" role="alert"></p>
+      <div class="bar bottom"><small id="version"></small><button type="submit" class="gold" id="save">저장</button></div>
+    </form>
+  </dialog>
+  <dialog id="profile">
+    <div class="bar"><h2 id="authTitle">Microsoft 계정</h2><button data-back class="icon" aria-label="닫기">×</button></div>
+    <p id="explain"></p>
+    <button class="gold" id="authAction">확인</button>
+  </dialog>
+</body>
+</html>

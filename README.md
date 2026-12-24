@@ -1,216 +1,47 @@
-<p align="center"><img src="./app/assets/images/Icon.png" width="150px" height="150px" alt="mystic red space"></p>
+# 밤하늘 배그 런처
 
-<h1 align="center">MRS Launcher</h1>
+[Windows x64 설치 파일](https://github.com/TorchOwO/Nightsky-PUBG-Launcher/releases/download/v1.1.0/NightSky-Setup-1.1.0.exe) · [릴리스 정보](https://github.com/TorchOwO/Nightsky-PUBG-Launcher/releases/tag/v1.1.0)
 
-<h3 align="center"><a href="https://github.com/dscalzi/HeliosLauncher">Forked from Helios Launcher</a></h3>
+![밤하늘 배그 런처 화면](docs/launcher.png)
 
-<p align="center"><a href="https://github.com/peunsu/MRSLauncher/actions"><img src="https://img.shields.io/github/actions/workflow/status/peunsu/MRSLauncher/build.yml?branch=master&style=for-the-badge" alt="gh actions"></a> <a href="https://github.com/peunsu/MRSLauncher/releases"><img src="https://img.shields.io/github/downloads/peunsu/MRSLauncher/total.svg?style=for-the-badge" alt="downloads"></a>
+Minecraft Java 1.20.1, Forge 47.4.10, 밤하늘 배그 mk10 모드팩으로 mk11 서버에 접속하는 Windows용 테스트 버전입니다. Minecraft Java Edition을 보유한 Microsoft 계정이 필요합니다. 설치 파일은 코드 서명이 되어 있지 않습니다.
 
-[<p align="center"><img src="https://img.shields.io/endpoint?url=https://minecraft-server-status-badge.vercel.app/api/server/mc1.mysticred.space?port=25565&logo=curseforge&label=MRS%20Server&color=28231d&style=for-the-badge" alt="homepage">](https://mysticred.space) [<img src="https://img.shields.io/discord/330997213255827457?style=for-the-badge&logo=discord&logoColor=ffffff&label=Discord&labelColor=6173f4&color=28231d" alt="discord">](https://discord.gg/Z8j6ahF4MJ)
+## 참가 방법
 
-<p align="center">Java, Forge, 모드 설치 걱정 없이 서버에 접속하세요. MRS 런처 하나로 준비 끝!</p>
+1. 설치 후 **밤하늘 배그**를 엽니다. 첫 실행 때 설정에서 운영자가 안내한 서버 주소와 포트를 저장합니다.
+2. **플레이**를 누르면 전용 폴더에 Java 17, 게임, Forge와 모드를 설치합니다. 이후에는 관리 대상 모드를 검사하고 누락되거나 바뀐 파일만 다시 받습니다.
+3. 공식 Minecraft Launcher에서 Microsoft 계정으로 로그인합니다. 왼쪽 아래 프로필이 **밤하늘 배그 · mk11**인지 확인하고 **플레이**를 누릅니다. 게임이 열리면 저장한 서버로 자동 접속을 시도합니다.
+4. 프로필이 보이지 않으면 다른 공식 런처 창을 종료한 뒤 밤하늘 런처에서 다시 실행하세요. 네트워크나 로그인 상태에 따라 최초 실행 안내가 표시될 수 있습니다.
 
-![Screenshot 1](https://i.imgur.com/44esaa9.png)
-![Screenshot 2](https://i.imgur.com/NxUAzlL.png)
+서버가 꺼져 있거나 아직 주소를 받지 못했어도 **파일 검사**로 먼저 설치할 수 있습니다. **게임 폴더**에서 실행 기록과 개인 설정을 확인할 수 있습니다. 이 버전에는 런처 자체 Microsoft 로그인용 등록 ID가 없어서 공식 런처에서 최종 플레이를 한 번 더 누릅니다.
 
-## 기능
+## 설치 파일과 업데이트
 
-* 🔒 통합 계정 관리
-  * 여러 계정을 등록하고 쉽게 계정 전환을 할 수 있어요.
-  * Microsoft (OAuth 2.0) + Mojang (Yggdrasil) 인증을 모두 지원해요.
-  * 계정 정보는 저장되지 않고 Mojang에 직접 전송돼요.
-* 📂 효율적인 데이터 관리
-  * 클라이언트 업데이트를 빠르게 받아보세요.
-  * 게임 실행 전에 파일 유효성을 검사하고 문제가 있으면 다시 다운로드해요.
-* ☕ **자동 Java 유효성 검사**
-  * 호환되지 않는 Java 버전이 설치되어 있으면 올바른 버전을 **자동으로** 설치해요.
-  * 런처를 실행하기 위해 Java를 설치할 필요가 없어요.
-* 📰 런처에 내장된 뉴스 피드
-* ⚙️ Java 설정이 가능한 직관적인 설정 화면
-* MRS 서버에 쉽게 접속할 수 있어요.
-  * 모드팩이 여러 개 설치되어 있어도 쉽게 전환할 수 있어요.
-  * 서버에 접속한 플레이어 수를 확인할 수 있어요.
-* 런처는 자동으로 업데이트돼요.
-* Mojang 서비스 상태를 확인할 수 있어요.
+- 전용 경로는 `%APPDATA%\NightSky-mk11\game`입니다. CurseForge 원본과 다른 폴더를 사용합니다.
+- [GitHub 배포 목록](channel/stable.json)에서 파일 이름과 크기, SHA-256을 확인합니다. 전용 모드 3개와 초기 설정 파일은 GitHub에서, 외부 모드 28개는 CurseForge와 Modrinth에서 받습니다.
+- 설정 파일 11개는 처음에만 넣습니다. 키 배치, 사운드, 화면 옵션, 개인 지도, 계정 파일은 배포하지 않습니다. 별도 셰이더팩도 포함하지 않습니다.
+- 파일을 모두 검사한 다음 교체합니다. 이전 배포에서 빠진 관리 대상 모드는 원래 해시가 일치할 때만 정리합니다. 개인 모드는 남아 있으므로 호환성 문제를 일으키는 모드는 직접 분리해 주세요.
+- 새 런처가 등록되면 플레이 버튼 아래에 업데이트 버튼이 표시됩니다. 설치 파일의 SHA-256을 확인한 후 설치 프로그램을 엽니다.
 
-이 외에도 런처가 할 수 있는 일은 많아요. 지금 다운로드해서 사용해보세요!
+## 개발과 배포
 
-#### 도움이 필요하신가요? [위키를 확인해보세요.][wiki]
+Node.js 22, Windows x64 환경에서 다음 명령을 사용합니다.
 
-#### 프로젝트가 마음에 드셨나요? [원작자(dscalzi)](https://github.com/dscalzi)의 [원본 레포지토리(HeliosLauncher)](https://github.com/dscalzi/HeliosLauncher)에 ⭐ 스타를 남겨주세요!
-
-## 다운로드
-
-[GitHub Releases](https://github.com/peunsu/MRSLauncher/releases)에서 다운로드할 수 있어요.
-
-#### 최신 릴리즈 버전
-
-[![](https://img.shields.io/github/v/release/peunsu/MRSLauncher?style=flat-square)](https://github.com/peunsu/MRSLauncher/releases/latest)
-
-#### 최신 프리릴리즈 버전
-
-[![](https://img.shields.io/github/v/release/peunsu/MRSLauncher?include_prereleases&style=flat-square&label=pre-release)](https://github.com/peunsu/MRSLauncher/releases)
-
-**지원하는 플랫폼**
-
-[Releases](https://github.com/peunsu/MRSLauncher/releases) 탭에서 시스템 OS에 맞는 설치 파일을 선택해서 다운로드하세요.
-
-| 플랫폼 | 파일 |
-| -------- | ---- |
-| Windows x64 | `MRS-Launcher-setup-VERSION.exe` |
-| macOS x64[^1] | `MRS-Launcher-setup-VERSION-x64.dmg` |
-| macOS arm64[^1] | `MRS-Launcher-setup-VERSION-arm64.dmg` |
-| Linux x64 | `MRS-Launcher-setup-VERSION.AppImage` |
-[^1]: macOS 설치 파일은 서명되지 않아서 보안 경고가 뜰 수 있으며 정상 작동을 보장하지 않아요.
-
-## 콘솔
-
-콘솔창을 열려면 아래 단축키를 사용하세요.
-
-```console
-ctrl + shift + i
+```powershell
+npm ci
+npm test
+npm start
+npm run dist:win
 ```
 
-콘솔창이 열리면 콘솔 탭이 선택되어 있는지 확인하세요. 개발자가 아니라면 콘솔에 아무거나 입력하지 마세요. 인터넷이나 타인이 알려준 코드를 함부로 입력하면 민감한 정보가 노출될 수 있어요.
+`sky/main.js`가 시작점입니다. `sky/deployment.json`의 `server`는 공개해도 되는 접속 주소를 지정할 때만 채웁니다. 직접 로그인은 해당 앱에 대한 Microsoft 등록 및 Minecraft 서비스 접근 승인이 끝난 뒤 `clientId`에 공개 애플리케이션 ID를 지정해야 합니다. 시스템 브라우저를 여는 MSAL 공개 데스크톱 클라이언트 방식이며 리디렉션은 `http://localhost`입니다. 이 주소는 로그인 응답에만 사용합니다. 클라이언트 비밀 키와 계정 토큰을 저장소에 넣지 마세요. [MSAL 인증 안내](https://learn.microsoft.com/en-us/entra/msal/javascript/node/acquire-token-requests)와 [Helios의 Minecraft 서비스 신청 안내](https://github.com/dscalzi/HeliosLauncher/blob/master/docs/MicrosoftAuth.md)를 참고하세요.
 
-#### 콘솔 출력을 파일로 내보내기
+현재 배포 브랜치는 `codex/night-sky-launcher`입니다. 브랜치 이름과 GitHub 경로가 바뀌면 기존 클라이언트의 업데이트도 영향을 받습니다.
 
-콘솔 출력을 내보내려면 콘솔 어디에서든 마우스 오른쪽 버튼을 클릭하고 **다른 이름으로 저장**을 클릭하세요.
+- 모드팩을 변경할 때는 `python tools/pack.py "<mk10 인스턴스>" "<검토한 CurseForge 내보내기 zip>" mk10.2`로 배포 목록을 생성합니다. 검증 기준인 모드 수와 허용 파일 목록을 함께 검토하고 `npm test`를 실행합니다. `channel/files`의 새 파일과 `channel/stable.json`만 함께 배포합니다. 이전 해시 파일은 기존 설치본을 위해 보존합니다.
+- 런처를 변경할 때는 버전을 높여 빌드하고 동일한 이름의 GitHub Release 태그 `vX.Y.Z`에 `NightSky-Setup-X.Y.Z.exe`를 게시합니다. 공개 다운로드를 확인한 후 `channel/launcher.json`의 버전과 SHA-256을 갱신합니다.
+- `npm run preview`는 개발용 화면을 `.work`에 저장합니다. `tools/quickplay-qa.js`는 준비한 테스트 폴더에서 로컬 접속 요청만 확인합니다. `tools/packaged-qa.js`는 설치 파일에서 추출한 ASAR을 검사합니다. 두 도구와 테스트용 데이터는 배포본에 들어가지 않습니다.
 
-![console example](https://i.imgur.com/ry2Disn.png)
+## 출처
 
-
-## 개발
-
-이 섹션에서는 기본 개발 환경 설정 방법을 설명해요.
-
-### 시작하기
-
-**시스템 요구사항**
-
-* [Node.js][nodejs] v22
-
----
-
-**레포지토리 클론 및 의존 패키지 설치**
-
-```console
-> git clone https://github.com/peunsu/MRSLauncher.git
-> cd MRSLauncher
-> npm install
-```
-
----
-
-**어플리케이션 실행**
-
-```console
-> npm start
-```
-
----
-
-**인스톨러 빌드**
-
-현재 개발하고 있는 플랫폼에 맞는 인스톨러를 빌드하려면 아래 명령어를 사용하세요.
-
-```console
-> npm run dist
-```
-
-특정 플랫폼에 맞게 빌드하려면 아래 명령어를 사용하세요.
-
-| 플랫폼    | 명령어              |
-| ----------- | -------------------- |
-| Windows x64 | `npm run dist:win`   |
-| macOS       | `npm run dist:mac`   |
-| Linux x64   | `npm run dist:linux` |
-
-macOS 빌드는 macOS에서만 가능해요. Windows나 Linux에서 macOS 빌드를 시도하면 제대로 빌드되지 않아요.
-
----
-
-### Visual Studio Code
-
-런처 개발은 [Visual Studio Code][vscode]를 사용해서 진행해야 해요.
-
-아래 내용을 `.vscode/launch.json`에 붙여넣기하세요.
-
-```JSON
-{
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "Debug Main Process",
-      "type": "node",
-      "request": "launch",
-      "cwd": "${workspaceFolder}",
-      "program": "${workspaceFolder}/node_modules/electron/cli.js",
-      "args" : ["."],
-      "outputCapture": "std"
-    },
-    {
-      "name": "Debug Renderer Process",
-      "type": "chrome",
-      "request": "launch",
-      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron",
-      "windows": {
-        "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron.cmd"
-      },
-      "runtimeArgs": [
-        "${workspaceFolder}/.",
-        "--remote-debugging-port=9222"
-      ],
-      "webRoot": "${workspaceFolder}"
-    }
-  ]
-}
-```
-
-이렇게 하면 두 개의 디버그 설정이 추가돼요.
-
-#### 메인 프로세스 디버그
-
-Electron의 [메인 프로세스][mainprocess]를 디버깅할 수 있어요. [렌더러 프로세스][rendererprocess]의 스크립트를 디버깅하려면 DevTools 창을 열어야 해요.
-
-#### Debug Renderer Process
-
-Electron의 [렌더러 프로세스][rendererprocess]를 디버깅할 수 있어요. 이 디버그 설정을 사용하려면 [Debugger for Chrome][chromedebugger] 확장을 설치해야 해요.
-
-이 디버그 설정을 사용하는 동안에는 DevTools 창을 열 수 없어요. Chromium은 하나의 디버거만 허용하고 두 번째 디버거를 열면 프로그램 충돌이 발생해요.
-
----
-
-### 제 3자 사용에 대한 주의사항
-
-원작자([dscalzi](https://github.com/dscalzi))와 원본 레포지토리 링크([Helios Launcher](https://github.com/dscalzi/HeliosLauncher))를 표기하여 출처를 명시하면 무료로 사용할 수 있어요.
-
-Microsoft 인증 설정 방법은 [여기](https://github.com/dscalzi/HeliosLauncher/blob/master/docs/MicrosoftAuth.md)를 참고하세요.
-
----
-
-## 리소스
-
-* [위키][wiki]
-* [Nebula (Distribution.json 생성)][nebula]
-* [v2 Rewrite Branch (비활성화)][v2branch]
-
-아래 디스코드에서 개발자들과 소통할 수 있어요.
-
-[![discord](https://discordapp.com/api/guilds/211524927831015424/embed.png?style=banner3)][discord]
-
----
-
-## Mystic Red Space
-
-[![discord](https://discordapp.com/api/guilds/330997213255827457/embed.png?style=banner3)][discord]
-
-[nodejs]: https://nodejs.org/en/ 'Node.js'
-[vscode]: https://code.visualstudio.com/ 'Visual Studio Code'
-[mainprocess]: https://electronjs.org/docs/tutorial/application-architecture#main-and-renderer-processes 'Main Process'
-[rendererprocess]: https://electronjs.org/docs/tutorial/application-architecture#main-and-renderer-processes 'Renderer Process'
-[chromedebugger]: https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome 'Debugger for Chrome'
-[discord]: https://discord.gg/zNWUXdt 'Discord'
-[wiki]: https://github.com/peunsu/MRSLauncher/wiki 'wiki'
-[nebula]: https://github.com/dscalzi/Nebula 'dscalzi/Nebula'
-[v2branch]: https://github.com/dscalzi/HeliosLauncher/tree/ts-refactor 'v2 branch'
+[peunsu의 MRS Launcher](https://github.com/peunsu/MRSLauncher/tree/0c4a18d3489a459ba1268d35a9249cf3208f4e0f)와 [Daniel D. Scalzi의 Helios Launcher](https://github.com/dscalzi/HeliosLauncher)를 기반으로 했습니다. [MIT 라이선스](LICENSE.txt)와 [Pretendard 라이선스](sky/Pretendard-LICENSE.txt)를 포함합니다. 게임과 모드에는 각 제작자의 라이선스가 적용됩니다. Mojang 또는 Microsoft의 공식 제품이 아닙니다.
