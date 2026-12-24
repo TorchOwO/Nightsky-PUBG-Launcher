@@ -1,37 +1,8 @@
 'use strict'
 const fs=require('node:fs/promises')
-const os=require('node:os')
 const path=require('node:path')
 const {createHash}=require('node:crypto')
-const {spawn}=require('node:child_process')
-const {exists}=require('./game')
-const {get,sha,ROOT,REPO}=require('./channel')
-const OFFICIAL='https://launcher.mojang.com/download/Minecraft.exe'
-const MOJANG='60c59edec70f5cd7d1cf880e7a1475de6f73932dc23ae913f9c7dfeaf52489e1'
-const MICROSOFT='59a76da442d8cf0018f046e7b58380d8baed86d93b0bd394a98de0c8b5fdba20'
-async function official(base) {
-    const target=path.join(base,'official','Minecraft.exe')
-    const cf=path.join(os.homedir(),'curseforge/minecraft/Install/minecraft.exe')
-    await fs.mkdir(path.dirname(target),{recursive:true})
-    for (const candidate of [target,cf]) {
-        if (!await exists(candidate)) continue
-        const data=await fs.readFile(candidate)
-        if (![MOJANG,MICROSOFT].includes(sha(data))) continue
-        if(candidate!==target) await fs.writeFile(target,data)
-        return target
-    }
-    const data=await get(OFFICIAL,12*1024**2)
-    if (sha(data)!==MOJANG) throw Error('공식 런처 파일이 변경되었습니다. 밤하늘 런처 업데이트를 확인해 주세요.')
-    await fs.writeFile(target,data)
-    return target
-}
-function launchOfficial(exe,root) {
-    return new Promise((resolve,reject)=>{
-        const proc=spawn(exe,['--workDir',root],{cwd:root,detached:true,windowsHide:false,stdio:'ignore'})
-        proc.once('error',()=>reject(Error('공식 런처를 열 수 없습니다. 실행 중인 런처를 닫고 다시 시도해 주세요.')))
-        proc.once('spawn',()=>{proc.unref();resolve()})
-    })
-}
+const {get,ROOT,REPO}=require('./channel')
 function newer(v,current) {
     if(!/^\d+\.\d+\.\d+$/.test(v)) return false
     const other=current.split('.').map(Number)
@@ -67,4 +38,4 @@ async function fetchUpgrade(base,release) {
     await fs.rename(temp,dest)
     return dest
 }
-module.exports={official,launchOfficial,upgrade,fetchUpgrade,newer}
+module.exports={upgrade,fetchUpgrade,newer}

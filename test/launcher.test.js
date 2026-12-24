@@ -6,7 +6,7 @@ const path=require('node:path')
 const os=require('node:os')
 const net=require('node:net')
 const {sha,sync,validate,ROOT}=require('../sky/channel')
-const {address,ping,officialProfile,VERSION,launchOptions}=require('../sky/game')
+const {address,ping,launchOptions}=require('../sky/game')
 const {newer}=require('../sky/bootstrap')
 const published=require('../channel/stable.json')
 
@@ -81,20 +81,6 @@ test('safe typed server addresses and Quick Play args',()=>{
     const opts=launchOptions({root:'game',java:'java'}, {memory:6,server:'test.example:25567'}, {id:'a'.repeat(32),name:'sample',token:'local-test'})
     assert.deepEqual(opts.extraMCArgs,['--quickPlayMultiplayer','test.example:25567'])
     assert.equal(opts.maxMemory,6144)
-})
-test('preserve Forge arguments and unrelated official profile data',async t=>{
-    const root=await workspace(t)
-    const v=path.join(root,'versions',VERSION)
-    await fs.mkdir(v,{recursive:true})
-    await fs.writeFile(path.join(v,VERSION+'.json'),JSON.stringify({arguments:{game:['--launchTarget','forgeclient']},inheritsFrom:'1.20.1'}))
-    await fs.writeFile(path.join(root,'launcher_profiles.json'),JSON.stringify({profiles:{other:{type:'custom'}}}))
-    for(let i=0;i<2;i++) await officialProfile({root,java:'java.exe'},{memory:7,server:'server.test'})
-    const prof=JSON.parse(await fs.readFile(path.join(root,'launcher_profiles.json'),'utf8'))
-    assert.equal(prof.profiles.other.type,'custom')
-    const id=prof.selectedProfile
-    assert.equal(prof.profiles[id].gameDir,root)
-    const custom=JSON.parse(await fs.readFile(path.join(root,'versions',id,id+'.json'),'utf8'))
-    assert.deepEqual(custom.arguments.game,['--launchTarget','forgeclient','--quickPlayMultiplayer','server.test:25565'])
 })
 test('modern server status receives split packets and reports counts',async t=>{
     const server=net.createServer(s=>s.once('data',()=>{

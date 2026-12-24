@@ -65,6 +65,16 @@ async function get(url, limit, digest) {
 async function channel() {
     return validate(JSON.parse((await get(ROOT + 'stable.json',512*1024)).toString('utf8')))
 }
+function serverInfo(data) {
+    const s=data?.servers?.find(item=>item.id==='nightsky-mk11')
+    if(!s || !s.mainServer || s.autoconnect!==true || s.minecraftVersion!=='1.20.1' ||
+        s.forgeVersion!=='47.4.10' || s.modpack!=='stable.json' || typeof s.address!=='string')
+        throw Error('mk11 서버 배포 설정을 확인해 주세요.')
+    return {address:s.address,clientId:require('./oauth').clientId(data.microsoftClientId)}
+}
+async function distribution() {
+    return serverInfo(JSON.parse((await get(ROOT+'distribution.json',16384)).toString('utf8')))
+}
 async function stat(p) {
     try { return await fs.lstat(p) } catch (e) { if (e.code !== 'ENOENT') throw e }
 }
@@ -151,4 +161,4 @@ async function sync(base, manifest, progress=()=>{}, download=get) {
         throw e
     }
 }
-module.exports={channel,sync,validate,sha,REPO,ROOT,get}
+module.exports={channel,sync,validate,sha,REPO,ROOT,get,distribution,serverInfo}

@@ -14,13 +14,18 @@ function message(title,text,hint='') {
 function lock(flag) {
     busy=flag
     for (const name of ['play','verify','account','settings','upgrade']) $(name).disabled=flag
-    $('playText').textContent=flag?'준비 중':'플레이'
+    $('play').disabled=flag || !!state.running
+    $('playText').textContent=flag?'준비 중':state.running?'게임 실행 중':'플레이'
     $('meter').hidden=!flag
     $('meter').value=0
 }
 function render(data) {
     state={...state,...data}
-    $('user').textContent=state.username||'Microsoft 계정'
+    $('user').textContent=state.username||'Microsoft 로그인'
+    if(!busy) {
+        $('play').disabled=!!state.running
+        $('playText').textContent=state.running?'게임 실행 중':'플레이'
+    }
     $('version').textContent='NightSky Launcher  v'+state.version
     $('upgrade').hidden=!state.update
     $('upgrade').textContent='런처 v'+state.update+' 설치'
@@ -38,11 +43,11 @@ function failed(e){message('확인이 필요해요',e.message)}
 async function refresh(news=true) {
     if (checking||busy) return
     checking=true
-    $('server').disabled=true
+    $('server').disabled=!!state.server
     if(state.server) $('online').textContent='서버 확인 중'
     try {
         const s=await call('refresh')
-        if(s.server!==state.server) {setTimeout(()=>refresh(news),100);return}
+        if(busy) return
         render(s)
         if (news&&!busy){
             if(s.connected) message('업데이트 소식',s.pack.news)
@@ -51,26 +56,29 @@ async function refresh(news=true) {
     } catch(e){failed(e)}
     finally {checking=false;$('server').disabled=false}
 }
-function settings(play=false) {
+function settings(play=false,operator=false) {
     if(busy) return
     pending=play
     $('host').value=state.server||''
+    $('operator').hidden=!!state.published
+    $('operator').open=operator&&!state.published
+    $('clientId').value=state.clientId||''
     $('memory').max=state.maxMemory
     $('memory').value=state.memory
     $('mem').textContent=state.memory+' GB'
     $('prefError').textContent=''
     $('save').textContent=play?'저장 후 플레이':'저장'
     $('preferences').showModal()
-    $('host').focus()
+    $(operator?'clientId':'host').focus()
 }
-function account(launched=false) {
-    const standard=!state.direct
-    $('authTitle').textContent=standard?'공식 런처에서 플레이':'Microsoft 계정'
-    $('explain').textContent=standard?
-        (launched?'공식 Minecraft Launcher가 열리면 Microsoft 계정으로 로그인해 주세요.':'현재 버전은 공식 Minecraft Launcher에서 로그인합니다. 플레이를 누르면 설치와 업데이트를 마친 뒤 공식 런처가 열립니다.')+
-        '\n\n‘밤하늘 배그 · mk11’ 프로필을 선택하고 플레이를 한 번 더 누르면 설정한 서버에 자동으로 접속합니다.':
-        state.username?state.username+' 계정으로 로그인되어 있습니다.':'기본 브라우저에서 Microsoft 계정으로 로그인합니다.'
-    $('authAction').textContent=standard?'확인':state.username?'로그아웃':'로그인'
+function account() {
+    if(state.configured&&!state.username) return action('login')
+    $('authTitle').textContent=state.configured?'Microsoft 계정':'로그인 준비 중'
+    $('explain').textContent=state.configured?
+        state.username+' 계정이 연결되어 있습니다. 플레이를 누르면 Java Edition이 열리고 mk11 서버에 자동 접속합니다.':
+        '운영자가 밤하늘 런처용 Microsoft 앱을 등록해야 게임을 시작할 수 있습니다.\n\n참가자는 파일 검사로 모드팩을 먼저 설치할 수 있습니다. 로그인 준비가 끝나면 런처를 다시 열어 주세요.'
+    $('setup').hidden=!!state.configured
+    $('authAction').textContent=state.configured?'로그아웃':'확인'
     $('profile').showModal()
 }
 async function action(key,value) {
@@ -82,7 +90,6 @@ async function action(key,value) {
             render(s)
             if(key==='run'){
                 message(value==='verify'?'파일 검사 완료':'플레이 준비 완료',s.text)
-                if (s.official) account(true)
             } else if(key==='login'||key==='logout') message('Microsoft 계정',s.username?s.username+' 로그인 완료':'로그아웃했습니다.')
         }
     } catch(e){failed(e)}
@@ -93,7 +100,7 @@ $('prefs').onsubmit=async e=>{
     e.preventDefault()
     if (pending&&!$('host').value.trim()) {$('prefError').textContent='서버 주소를 입력해 주세요.';return}
     try {
-        const s=await call('save',{memory:Number($('memory').value),server:$('host').value})
+        const s=await call('save',{memory:Number($('memory').value),server:$('host').value,clientId:$('clientId').value})
         $('preferences').close()
         render({...s,serverStatus:null})
         if(pending) await action('run','play')
@@ -102,10 +109,12 @@ $('prefs').onsubmit=async e=>{
 }
 $('settings').onclick=()=>settings()
 $('server').onclick=()=>state.server?refresh():settings()
-$('play').onclick=()=>state.server?action('run','play'):settings(true)
+$('play').onclick=()=>!state.configured?account():state.server?action('run','play'):settings(true)
 $('verify').onclick=()=>action('run','verify')
 $('account').onclick=()=>account()
-$('authAction').onclick=()=>{$('profile').close();if(state.direct) action(state.username?'logout':'login')}
+$('authAction').onclick=()=>{$('profile').close();if(state.configured&&state.username) action('logout')}
+$('setup').onclick=()=>{$('profile').close();settings(false,true)}
+$('guide').onclick=()=>call('help').catch(failed)
 $('folder').onclick=()=>call('folder').catch(failed)
 $('upgrade').onclick=()=>action('update')
 $('close').onclick=()=>call('close')
@@ -114,6 +123,7 @@ for(const button of document.querySelectorAll('[data-back]')) button.onclick=()=
 window.sky.onProgress(({label,value,detail})=>{
     $('meter').value=value
     message(label,detail)
+    if(value===0) call('read').then(render).catch(failed)
 })
 call('read').then(s=>{render(s);return refresh()}).catch(failed)
-setInterval(()=>{if(!document.hidden&&state.server) refresh(false)},60000)
+setInterval(()=>{if(!document.hidden) refresh(false)},60000)

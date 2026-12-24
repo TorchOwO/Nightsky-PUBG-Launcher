@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "microsoftClientId": "",
+  "servers": [
+    {
+      "id": "nightsky-mk11",
+      "name": "밤하늘 배그 · mk11",
+      "minecraftVersion": "1.20.1",
+      "forgeVersion": "47.4.10",
+      "address": "",
+      "mainServer": true,
+      "autoconnect": true,
+      "modpack": "stable.json"
+    }
+  ]
+}

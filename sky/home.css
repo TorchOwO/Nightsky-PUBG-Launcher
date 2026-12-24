@@ -75,5 +75,12 @@ small{font-size:13px;line-height:1.5;color:#a6b5d0;display:block;margin-top:8px}
 .gold{min-width:105px;height:43px;font-weight:700;font-size:16px;padding:0 16px;border-radius:8px}
 #prefError{margin-top:15px;color:#ffb79f;font-size:14px}
 #explain{white-space:pre-line;color:#c6d2eb;margin:20px 0 24px;line-height:1.7;word-break:keep-all}
-#authAction{float:right}
+#authAction{margin-left:auto}
+#operator{margin-top:18px;color:#c6d4eb;font-size:14px}
+#operator summary,.guide{cursor:pointer}
+#operator label{margin-top:14px}
+.guide{color:#ffce71;font-size:14px}
+#operator .guide{margin-top:8px}
+#preferences{max-height:96vh}
+#server:disabled{opacity:1}
 @media(max-width:975px){.utilities{gap:0} #chips{gap:12px} #news{font-size:14px}}

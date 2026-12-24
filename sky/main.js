@@ -7,31 +7,41 @@ const {pathToFileURL}=require('node:url')
 const game=require('./game')
 const pack=require('./channel')
 const boot=require('./bootstrap')
-const config=require('./deployment.json')
+const oauth=require('./oauth')
 const {microsoft}=require('./auth')
 const preview=!app.isPackaged && process.argv.includes('--nightsky-preview')
 const base=preview?path.resolve('.work/preview'):path.join(app.getPath('appData'),'NightSky-mk11')
 const page=pathToFileURL(path.join(__dirname,'home.html')).href
 const settingsFile=path.join(base,'settings.json')
 const maxMemory=Math.max(4,Math.min(24,Math.floor(os.totalmem()/1024**3)-3))
-let win,settings,auth,active,update,busy=false,username='',manifest
+let win,settings,auth,active,update,busy=false,username='',manifest,appId='',defaultServer='',publishedId=''
+function target() { return settings.server||defaultServer }
+async function useIdentity() {
+    const next=publishedId||settings.clientId
+    if(next===appId) return
+    appId=next
+    auth=microsoft(base,appId,win)
+    username=auth?await auth.remembered().catch(()=>''):''
+}
 function progress(label,value,detail='') {
     if (!win?.isDestroyed()) win.webContents.send('progress',{label,value,detail})
 }
 function status() {
-    return {server:settings.server,memory:settings.memory,maxMemory,username,
-        direct:!!auth,version:app.getVersion(),update:update?.version,
+    return {server:target(),memory:settings.memory,maxMemory,username,
+        clientId:settings.clientId,configured:!!auth,published:!!publishedId,running:!!active,
+        version:app.getVersion(),update:update?.version,
         pack:manifest && {version:manifest.version,news:manifest.news,mods:manifest.files.filter(f=>f.path.startsWith('mods/')).length}}
 }
 function validated(s) {
     if (!Number.isInteger(s.memory) || s.memory<4 || s.memory>maxMemory) throw Error('메모리 범위를 확인해 주세요.')
-    return {memory:s.memory,server:s.server?.trim()?game.address(s.server).join:''}
+    return {memory:s.memory,server:s.server?.trim()?game.address(s.server).join:'',clientId:oauth.clientId(s.clientId??'')}
 }
 async function save(s) {
     const next=validated(s)
     await fs.writeFile(settingsFile+'.tmp',JSON.stringify(next,null,2))
     await fs.rename(settingsFile+'.tmp',settingsFile)
     settings=next
+    await useIdentity()
     return status()
 }
 async function exclusive(job) {
@@ -40,21 +50,36 @@ async function exclusive(job) {
     try { return await job() } finally { busy=false }
 }
 async function refresh() {
-    const [remote,server,release]=await Promise.all([
+    const [remote,distribution,release]=await Promise.all([
         pack.channel().catch(()=>null),
-        settings.server?game.ping(settings.server).catch(()=>({online:false})):null,
+        pack.distribution().catch(()=>null),
         app.isPackaged?boot.upgrade(app.getVersion()).catch(()=>null):null
     ])
+    if (distribution && !busy) {
+        defaultServer=distribution.address?game.address(distribution.address).join:''
+        publishedId=distribution.clientId
+        await useIdentity()
+    }
     if(remote) manifest=remote
     update=release
-    return {...status(),serverStatus:server,connected:!!remote}
+    const endpoint=target()
+    const server=endpoint?await game.ping(endpoint).catch(()=>({online:false})):null
+    return {...status(),serverStatus:endpoint===target()?server:null,connected:!!remote}
+}
+async function account() {
+    if(!auth) throw Error('운영자가 Microsoft 앱 ID를 설정한 후 로그인할 수 있습니다.')
+    progress('Microsoft 계정 확인',3,'로그인이 필요하면 Microsoft 창이 열립니다.')
+    const session=await auth.login()
+    username=session.name
+    return session
 }
 async function run(action) {
     if (active) throw Error('게임이 실행 중입니다. 종료한 뒤 다시 시도해 주세요.')
     if (!['verify','play'].includes(action)) throw Error('잘못된 요청입니다.')
     const play=action==='play'
-    if (play && !settings.server) throw Error('설정에서 mk11 서버 주소를 저장해 주세요.')
-    progress('배포 목록 확인',2,'GitHub')
+    if (play && !target()) throw Error('설정에서 mk11 서버 주소를 저장해 주세요.')
+    const accountSession=play?await account():null
+    progress('배포 목록 확인',4,'GitHub')
     manifest=await pack.channel().catch(()=>{throw Error('GitHub에서 모드 목록을 읽지 못했습니다. 네트워크를 확인해 주세요.')})
     let step=''
     const prepared=await game.prepare(base,(s,p)=>{step=s;progress(s,p,'첫 설치는 몇 분 정도 걸릴 수 있어요.')})
@@ -62,24 +87,17 @@ async function run(action) {
     progress('모드 확인',55)
     const result=await pack.sync(prepared.root,manifest,(i,n,file)=>progress('파일 검사  '+i+' / '+n,55+Math.round(39*i/n),file.split('/').pop()))
     if (!play) return {text:'모드 '+result.mods+'개 확인 완료 · 변경된 파일 '+result.changed+'개',...status()}
-    if (auth) {
-        progress('Microsoft 계정 확인',95,'브라우저에서 로그인을 마쳐 주세요.')
-        const session=await auth.login()
-        username=session.name
-        progress('게임 시작',99)
-        active=await game.play(prepared,{...settings,clientId:config.clientId},session)
-        active.once('error',()=>{active=null;progress('게임을 시작할 수 없습니다.',0)})
-        active.once('exit',code=>{
-            active=null
-            progress(code?'게임이 종료되었습니다. 게임 폴더의 logs/latest.log를 확인해 주세요.':'게임 종료',0)
-        })
-        return {text:'게임 실행 중 · mk11 자동 접속',...status()}
-    }
-    progress('공식 런처 준비',96)
-    const exe=await boot.official(base)
-    await game.officialProfile(prepared,settings)
-    await boot.launchOfficial(exe,prepared.root)
-    return {official:true,text:'공식 런처에서 ‘밤하늘 배그 · mk11’을 선택하고 플레이를 눌러 주세요.',...status()}
+    const session=accountSession.expires>Date.now()+30000?accountSession:await auth.login()
+    progress('Minecraft Java Edition 시작',99,'Forge 47.4.10 · mk11 자동 접속')
+    try {
+        active=await game.play(prepared,{memory:settings.memory,server:target(),clientId:appId},session)
+    } catch { throw Error('Java 실행 실패 · 게임 폴더와 Java 17 설치 상태를 확인해 주세요.') }
+    active.once('error',()=>{active=null;progress('게임을 시작할 수 없습니다.',0)})
+    active.once('exit',code=>{
+        active=null
+        progress(code?'게임이 종료되었습니다. 게임 폴더의 logs/latest.log를 확인해 주세요.':'게임 종료',0)
+    })
+    return {text:'Minecraft Java Edition 실행 중 · mk11 자동 접속',...status()}
 }
 function handle(key,fn) {
     ipcMain.handle('sky:'+key,async(event,value)=>{
@@ -90,14 +108,13 @@ function handle(key,fn) {
 }
 async function start() {
     await fs.mkdir(base,{recursive:true})
-    settings={server:config.server,memory:Math.min(6,maxMemory)}
+    settings={server:'',memory:Math.min(6,maxMemory),clientId:''}
     if (await game.exists(settingsFile)) {
         try {
             const saved=JSON.parse(await fs.readFile(settingsFile,'utf8'))
-            settings=validated({memory:Math.max(4,Math.min(maxMemory,saved.memory)),server:saved.server||config.server})
+            settings=validated({memory:Math.max(4,Math.min(maxMemory,saved.memory)),server:saved.server||'',clientId:saved.clientId})
         } catch { /* Keep defaults; a corrupt settings file never blocks the repair UI. */ }
     }
-    auth=microsoft(base,config.clientId)
     handle('read',status)
     handle('refresh',refresh)
     handle('save',v=>exclusive(()=>save(v)))
@@ -108,11 +125,11 @@ async function start() {
     })
     handle('run',action=>exclusive(()=>run(action)))
     handle('login',()=>exclusive(async()=>{
-        if(!auth) throw Error('공식 런처에서 로그인해 주세요.')
-        username=(await auth.login()).name
+        await account()
         return status()
     }))
     handle('logout',()=>exclusive(async()=>{await auth?.logout();username='';return status()}))
+    handle('help',async()=>{await shell.openExternal('https://github.com/'+pack.REPO+'/blob/codex/night-sky-launcher/docs/Microsoft-KO.md')})
     handle('minimize',()=>{win.minimize()})
     handle('close',()=>{win.close()})
     handle('update',()=>exclusive(async()=>{
@@ -132,11 +149,14 @@ async function start() {
     win.webContents.session.setPermissionRequestHandler((wc,perm,done)=>done(false))
     win.on('close',e=>{if(busy && !preview && dialog.showMessageBoxSync(win,{type:'question',message:'진행 중인 작업을 중단하고 닫을까요?',buttons:['계속 진행','종료'],cancelId:0})!==1)e.preventDefault()})
     win.removeMenu()
+    await useIdentity()
     await win.loadURL(page)
     if (preview) {
         await win.webContents.executeJavaScript('document.fonts.ready.then(()=>true)')
         await new Promise(r=>setTimeout(r,2200))
-        for (const [name,js] of [['home',''],['options','document.getElementById("settings").click()']]) {
+        for (const [name,js] of [['home',''],['options','document.getElementById("settings").click()'],
+            ['operator','document.getElementById("operator").open=true'],
+            ['login','document.getElementById("preferences").close();if(!state.configured)document.getElementById("play").click()']]) {
             if(js) await win.webContents.executeJavaScript(js)
             await new Promise(r=>setTimeout(r,220))
             await fs.writeFile(path.resolve('.work/'+name+'.png'),(await win.webContents.capturePage()).toPNG())

@@ -1,6 +1,6 @@
 {
   "name": "nightskypubglauncher",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "productName": "NightSky Launcher",
   "description": "밤하늘 배그 전용 마인크래프트 런처",
   "author": "TorchOwO",
@@ -21,7 +21,6 @@
     "node": "22.x.x"
   },
   "dependencies": {
-    "@azure/msal-node": "^7.2.5",
     "@xmcl/core": "2.13.0",
     "@xmcl/installer": "5.4.0",
     "helios-core": "~2.3.0"

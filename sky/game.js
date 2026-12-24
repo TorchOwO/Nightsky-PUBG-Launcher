@@ -10,7 +10,7 @@ const { getStatus } = require('../app/assets/js/serverstatus')
 const { createHash } = require('node:crypto')
 const {get}=require('./channel')
 const MC='1.20.1', FORGE='47.4.10', VERSION=MC+'-forge-'+FORGE
-const profileId='nightsky-mk11'
+const {quickPlay}=require('../app/assets/js/quickplay')
 const forgeFile='net/minecraftforge/forge/1.20.1-47.4.10/forge-1.20.1-47.4.10-installer.jar'
 const maven='https://maven.minecraftforge.net'
 const options={ librariesDownloadConcurrency:5,assetsDownloadConcurrency:10,
@@ -95,33 +95,18 @@ function launchOptions({root,java,version},settings,session) {
         userType:'msa',gameProfile:{name:session.name,id:session.id},accessToken:session.token,
         minMemory:1024,maxMemory:settings.memory*1024,
         extraJVMArgs:['-Djdk.net.unixdomain.tmpdir=NUL:', '-Dfile.encoding=UTF-8'],
-        extraMCArgs:['--quickPlayMultiplayer',join],
+        extraMCArgs:quickPlay(join),
         extraExecOption:{stdio:'ignore',windowsHide:true},
         spawn:(exe,args,opts)=>spawn(exe,args.map(a=>a==='$'+'{clientid}' ? settings.clientId :
             a==='$'+'{auth_xuid}' ? session.xuid||'0' : a),opts)
     }
 }
 async function play(prepared,settings,session) {
-    return core.launch(launchOptions(prepared,settings,session))
+    const child=await core.launch(launchOptions(prepared,settings,session))
+    if (!child.pid) await new Promise((resolve,reject)=>{
+        child.once('spawn',resolve)
+        child.once('error',()=>reject(Error('Java 17을 실행하지 못했습니다.')))
+    })
+    return child
 }
-// A standalone official launcher gets an isolated workDir, with no copied accounts.
-async function officialProfile({root,java},settings) {
-    const join=address(settings.server).join
-    const src=path.join(root,'versions',VERSION,VERSION+'.json')
-    const json=JSON.parse(await fs.readFile(src,'utf8'))
-    json.id=profileId
-    json.arguments.game.push('--quickPlayMultiplayer',join)
-    const folder=path.join(root,'versions',profileId)
-    await fs.mkdir(folder,{recursive:true})
-    await fs.writeFile(path.join(folder,profileId+'.json'),JSON.stringify(json,null,2))
-    const file=path.join(root,'launcher_profiles.json')
-    const profiles=await exists(file) ? JSON.parse(await fs.readFile(file,'utf8')) : {profiles:{},version:3}
-    const now=new Date().toISOString()
-    profiles.profiles[profileId]={type:'custom',name:'밤하늘 배그 · mk11',created:now,lastUsed:now,
-        lastVersionId:profileId,gameDir:root,javaDir:java.replace(/java\.exe$/,'javaw.exe'),
-        javaArgs:'-Xms1G -Xmx'+settings.memory+'G -Djdk.net.unixdomain.tmpdir=NUL: -Dfile.encoding=UTF-8',icon:'Grass'}
-    profiles.selectedProfile=profileId
-    await fs.writeFile(file+'.tmp',JSON.stringify(profiles,null,2))
-    await fs.rename(file+'.tmp',file)
-}
-module.exports={prepare,play,officialProfile,address,ping,launchOptions,VERSION,exists}
+module.exports={prepare,play,address,ping,launchOptions,VERSION,exists}

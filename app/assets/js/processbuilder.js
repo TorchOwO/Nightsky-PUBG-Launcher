@@ -9,6 +9,7 @@ const os                    = require('os')
 const path                  = require('path')
 
 const ConfigManager            = require('./configmanager')
+const { quickPlay } = require('./quickplay')
 
 const logger = LoggerUtil.getLogger('ProcessBuilder')
 
@@ -328,8 +329,7 @@ class ProcessBuilder {
     _processAutoConnectArg(args){
         if(ConfigManager.getAutoConnect() && this.server.rawServer.autoconnect){
             if(mcVersionAtLeast('1.20', this.server.rawServer.minecraftVersion)){
-                args.push('--quickPlayMultiplayer')
-                args.push(`${this.server.hostname}:${this.server.port}`)
+                args.push(...quickPlay(`${this.server.hostname}:${this.server.port}`))
             } else {
                 args.push('--server')
                 args.push(this.server.hostname)

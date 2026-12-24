@@ -14,7 +14,7 @@
     <canvas id="night" aria-hidden="true"></canvas>
     <header>
       <div class="logo"><img src="mark.svg" width="35" alt="">NIGHTSKY <span>LAUNCHER</span></div>
-      <button id="account"><i class="ms"></i><span id="user">Microsoft 계정</span></button>
+      <button id="account"><i class="ms"></i><span id="user">Microsoft 로그인</span></button>
       <button id="settings" class="icon" aria-label="설정" title="설정"><svg viewBox="0 0 24 24"><path d="M9.5 3 10 1.9h4L14.8 4l2 .9 2.2-.7 2 3.4-1.6 1.9v4.8l1.6 2-2 3.4-2.3-.7-2 .9L14 22h-4l-.8-2.1-2-.9-2.2.7-2-3.4 1.6-1.9V9.6L3 7.7l2-3.4 2.2.7 2-.9z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
       <em></em>
       <button id="min" class="icon" aria-label="최소화" title="최소화"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -52,6 +52,13 @@
       <label for="memory">게임 메모리 <output id="mem"></output></label>
       <input id="memory" type="range" min="4" max="16" step="1" value="6">
       <small>일반적인 환경에서는 6GB를 권장합니다.</small>
+      <details id="operator">
+        <summary>운영자용 Microsoft 앱 설정</summary>
+        <label for="clientId">공개 클라이언트 ID</label>
+        <input autocomplete="off" spellcheck="false" maxlength="36" id="clientId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+        <small>이 PC에서만 사용합니다. 비밀 키는 입력하지 마세요.</small>
+        <button type="button" class="guide" id="guide">앱 등록과 승인 안내 열기 ↗</button>
+      </details>
       <p id="prefError" role="alert"></p>
       <div class="bar bottom"><small id="version"></small><button type="submit" class="gold" id="save">저장</button></div>
     </form>
@@ -59,7 +66,7 @@
   <dialog id="profile">
     <div class="bar"><h2 id="authTitle">Microsoft 계정</h2><button data-back class="icon" aria-label="닫기">×</button></div>
     <p id="explain"></p>
-    <button class="gold" id="authAction">확인</button>
+    <div class="bar"><button class="guide" id="setup">운영자 설정</button><button class="gold" id="authAction">확인</button></div>
   </dialog>
 </body>
 </html>
