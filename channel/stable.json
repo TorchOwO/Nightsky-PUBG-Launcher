@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "mk10.6",
+  "version": "mk10.7",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
-  "news": "M으로 전장 전체와 팀원 위치를 확인하세요. 같은 팀의 번호와 방향, 거리, 수송기 탑승 상태가 표시됩니다. 휠로 확대하고 스페이스로 전체 보기에 돌아옵니다.",
+  "news": "미니맵과 M 전장 지도에 같은 팀 번호와 색이 표시됩니다. 미니맵 밖 팀원은 테두리 화살표로 방향을 확인하세요. 기존 JourneyMap Teams는 자동으로 제거됩니다.",
   "files": [
     {
       "path": "config/biggerstacks-client.toml",
@@ -111,12 +111,6 @@
       "sha256": "5fb64717c368c2759e768873424a46ee5c40076600feadaac5403ca197aebe0f",
       "bytes": 420179,
       "url": "https://edge.forgecdn.net/files/5010/620/FallingTree-1.20.1-4.3.4.jar"
-    },
-    {
-      "path": "mods/JourneyMap-Teams-forge-1.20.1-1.1.3.jar",
-      "sha256": "c590961836c5a0e1f4313d8260f98ba869b129c6ee49036c765b57b325f12782",
-      "bytes": 216584,
-      "url": "https://edge.forgecdn.net/files/6833/646/JourneyMap-Teams-forge-1.20.1-1.1.3.jar"
     },
     {
       "path": "mods/LuckPerms-Forge-5.4.102.jar",
@@ -251,10 +245,10 @@
       "url": "https://edge.forgecdn.net/files/6020/952/oculus-mc1.20.1-1.8.0.jar"
     },
     {
-      "path": "mods/pubgflight-forge-1.20.1-1.3.7.jar",
-      "sha256": "d45c317d08071e5d0cc7b6c76fc4759c698cdf0614f0f997740c40fccf707c4d",
-      "bytes": 146867,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/d45c317d08071e5d0cc7b6c76fc4759c698cdf0614f0f997740c40fccf707c4d.jar"
+      "path": "mods/pubgflight-forge-1.20.1-1.3.8.jar",
+      "sha256": "aab7a4dd78160a4aa2bcefb5ec555e63dff520f5da509a9087dd132ddc47a9b6",
+      "bytes": 158011,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/aab7a4dd78160a4aa2bcefb5ec555e63dff520f5da509a9087dd132ddc47a9b6.jar"
     },
     {
       "path": "mods/rhino-forge-2001.2.3-build.10.jar",
