@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "mk10.4",
+  "version": "mk10.5",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
-  "news": "수송기 출발 전 원거리 지형 확인 · 경기 종료 후에도 다음 경기 준비까지 JourneyMap 지도와 항로 유지",
+  "news": "수송기 하차와 낙하산 안내를 안전구역 정보 위에 함께 표시합니다. 조작키를 바꾸면 안내에도 반영됩니다.",
   "files": [
     {
       "path": "config/biggerstacks-client.toml",
@@ -251,10 +251,10 @@
       "url": "https://edge.forgecdn.net/files/6020/952/oculus-mc1.20.1-1.8.0.jar"
     },
     {
-      "path": "mods/pubgflight-forge-1.20.1-1.3.4.jar",
-      "sha256": "19a25a48a269a0e908253b500e747ddb841a6fc0c45b0e76e086fe475fa009e8",
-      "bytes": 102725,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/19a25a48a269a0e908253b500e747ddb841a6fc0c45b0e76e086fe475fa009e8.jar"
+      "path": "mods/pubgflight-forge-1.20.1-1.3.5.jar",
+      "sha256": "db4d5bab8ed9e3e2fc7dec38e064d63dc5ffc5c10fd6db506ef1a4adf166d44a",
+      "bytes": 106412,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/db4d5bab8ed9e3e2fc7dec38e064d63dc5ffc5c10fd6db506ef1a4adf166d44a.jar"
     },
     {
       "path": "mods/rhino-forge-2001.2.3-build.10.jar",
