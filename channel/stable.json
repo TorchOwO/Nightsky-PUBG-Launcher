@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "mk10.7",
+  "version": "mk10.9",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
-  "news": "미니맵과 M 전장 지도에 같은 팀 번호와 색이 표시됩니다. 미니맵 밖 팀원은 테두리 화살표로 방향을 확인하세요. 기존 JourneyMap Teams는 자동으로 제거됩니다.",
+  "news": "별도 초대 없이 /team으로 팀원 체력, 기절 시간과 위치를 볼 수 있습니다. 미니맵과 M 지도의 번호가 팀 HUD에 함께 표시됩니다. 기절·처치 킬로그, 생존 인원, 남은 팀과 우승 판정이 추가됩니다.",
   "files": [
     {
       "path": "config/biggerstacks-client.toml",
@@ -38,13 +38,6 @@
       "sha256": "cfade8d0738773673e50fb264f682aca60ca6f0203b9d5c3d54b4ac01392e670",
       "bytes": 2320,
       "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/cfade8d0738773673e50fb264f682aca60ca6f0203b9d5c3d54b4ac01392e670.toml",
-      "default": true
-    },
-    {
-      "path": "config/teamshudplus-client.toml",
-      "sha256": "fc95f40f659367801ef9974eb6465ff99654c8d631880941cd4e30097fda59db",
-      "bytes": 1443,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/fc95f40f659367801ef9974eb6465ff99654c8d631880941cd4e30097fda59db.toml",
       "default": true
     },
     {
@@ -131,12 +124,6 @@
       "url": "https://cdn.modrinth.com/data/ZdlGpqTS/versions/u1V36u4f/SmoothPlayerAnimations_Forge_1.20.1_2.1.0.jar"
     },
     {
-      "path": "mods/TeamsHUDPlus-forge-1.20.1-1.6.0.jar",
-      "sha256": "7bb35904933b288f0d8b325af7f4a79f8d7001c497df58da5c92975981943d57",
-      "bytes": 164906,
-      "url": "https://edge.forgecdn.net/files/7320/970/TeamsHUDPlus-forge-1.20.1-1.6.0.jar"
-    },
-    {
       "path": "mods/architectury-9.2.14-forge.jar",
       "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af",
       "bytes": 580602,
@@ -221,12 +208,6 @@
       "url": "https://edge.forgecdn.net/files/6751/92/lrtactical-1.20.1-0.3.0.jar"
     },
     {
-      "path": "mods/mk11-nicknames-forge-1.20.1-1.1.0.jar",
-      "sha256": "29a6bea77664d4a065f854525964e1fea03d10810d885d458289b0fc02416c52",
-      "bytes": 26601,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/29a6bea77664d4a065f854525964e1fea03d10810d885d458289b0fc02416c52.jar"
-    },
-    {
       "path": "mods/mk11-voiceguard-forge-1.20.1-1.0.0.jar",
       "sha256": "12187391c8fc1d29a0e121e79c0fe866527f4811be686a5dffb3d3efe83553ef",
       "bytes": 4736,
@@ -245,12 +226,6 @@
       "url": "https://edge.forgecdn.net/files/6020/952/oculus-mc1.20.1-1.8.0.jar"
     },
     {
-      "path": "mods/pubgflight-forge-1.20.1-1.3.8.jar",
-      "sha256": "aab7a4dd78160a4aa2bcefb5ec555e63dff520f5da509a9087dd132ddc47a9b6",
-      "bytes": 158011,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/aab7a4dd78160a4aa2bcefb5ec555e63dff520f5da509a9087dd132ddc47a9b6.jar"
-    },
-    {
       "path": "mods/rhino-forge-2001.2.3-build.10.jar",
       "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6",
       "bytes": 1798244,
@@ -267,6 +242,24 @@
       "sha256": "529d45db7f3608801a935b3b740feada3e44f803df668cd80139eb9f4f812e16",
       "bytes": 4892021,
       "url": "https://edge.forgecdn.net/files/7361/216/voicechat-forge-1.20.1-2.6.10.jar"
+    },
+    {
+      "path": "mods/pubgflight-forge-1.20.1-1.4.0.jar",
+      "sha256": "592487623e9b37c59339dea55d65297be833f32ea2b345d3a07b65d5388dc798",
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/592487623e9b37c59339dea55d65297be833f32ea2b345d3a07b65d5388dc798.jar",
+      "bytes": 179014
+    },
+    {
+      "path": "mods/mk11-nicknames-forge-1.20.1-1.1.1.jar",
+      "sha256": "282144ee8e634c67442c4decf9b4663e06d392a10c6d357eeabd0fc98efc54db",
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/282144ee8e634c67442c4decf9b4663e06d392a10c6d357eeabd0fc98efc54db.jar",
+      "bytes": 22963
+    },
+    {
+      "path": "mods/mk11-match-forge-1.20.1-1.0.0.jar",
+      "sha256": "ac90d3fb83ee6f3f1ca3a887c09a8ef7ef86dd1ac9efd5eaa989297d44865e47",
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/ac90d3fb83ee6f3f1ca3a887c09a8ef7ef86dd1ac9efd5eaa989297d44865e47.jar",
+      "bytes": 52573
     }
   ]
 }
