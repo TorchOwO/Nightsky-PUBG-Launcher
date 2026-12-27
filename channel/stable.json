@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "mk11.0",
+  "version": "mk11.1",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
-  "news": "mk11 · 팀 체력창을 왼쪽 아래로 옮기고 크기를 줄였습니다. 현재 체력은 숫자로, 남은 비율은 막대로 표시합니다. 머리 위 표식에서 거리를 뺐고, 목록과 지도에서는 거리를 볼 수 있습니다.",
+  "news": "mk11.1 · 휠 클릭으로 조준한 위치에 팀 핑을 찍으세요. M 지도에서는 우클릭으로 핑을 옮기고 내 핑을 다시 우클릭하면 지울 수 있습니다. 일반 화면은 300블록까지, 전체 지도는 거리 제한 없이 표시합니다.",
   "files": [
     {
       "path": "config/biggerstacks-client.toml",
@@ -244,10 +244,10 @@
       "url": "https://edge.forgecdn.net/files/7361/216/voicechat-forge-1.20.1-2.6.10.jar"
     },
     {
-      "path": "mods/pubgflight-forge-1.20.1-1.4.1.jar",
-      "sha256": "dcb281d93e7dccd656456a582aed25543a3ed89c64925e0298b20c1dc5d95b6d",
-      "bytes": 182162,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/dcb281d93e7dccd656456a582aed25543a3ed89c64925e0298b20c1dc5d95b6d.jar"
+      "path": "mods/pubgflight-forge-1.20.1-1.5.0.jar",
+      "sha256": "9d6006141381b4ffff83d8c73cb04ae7850d043abb4f8ed54c78476bad433acd",
+      "bytes": 213895,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/9d6006141381b4ffff83d8c73cb04ae7850d043abb4f8ed54c78476bad433acd.jar"
     },
     {
       "path": "mods/mk11-nicknames-forge-1.20.1-1.1.1.jar",
