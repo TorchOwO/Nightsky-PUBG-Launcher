@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "mk11.1",
+  "version": "mk11.2",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
-  "news": "mk11.1 · 휠 클릭으로 조준한 위치에 팀 핑을 찍으세요. M 지도에서는 우클릭으로 핑을 옮기고 내 핑을 다시 우클릭하면 지울 수 있습니다. 일반 화면은 300블록까지, 전체 지도는 거리 제한 없이 표시합니다.",
+  "news": "mk11.2 · 팀 핑에 팀원 번호와 색을 표시합니다. 같은 곳에 찍은 핑은 펼쳐 보이고, M 지도에서 내 핀을 우클릭하면 지워집니다. 핑 거리 표시를 통일하고 긴 안내 문구가 잘리는 문제를 고쳤습니다.",
   "files": [
     {
       "path": "config/biggerstacks-client.toml",
@@ -244,10 +244,10 @@
       "url": "https://edge.forgecdn.net/files/7361/216/voicechat-forge-1.20.1-2.6.10.jar"
     },
     {
-      "path": "mods/pubgflight-forge-1.20.1-1.5.0.jar",
-      "sha256": "9d6006141381b4ffff83d8c73cb04ae7850d043abb4f8ed54c78476bad433acd",
-      "bytes": 213895,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/9d6006141381b4ffff83d8c73cb04ae7850d043abb4f8ed54c78476bad433acd.jar"
+      "path": "mods/pubgflight-forge-1.20.1-1.5.1.jar",
+      "sha256": "0dfeadd6439d7226adc6fbbbd7e46c565f28d7f6d7de5a4b555a29164a0090de",
+      "bytes": 223304,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/0dfeadd6439d7226adc6fbbbd7e46c565f28d7f6d7de5a4b555a29164a0090de.jar"
     },
     {
       "path": "mods/mk11-nicknames-forge-1.20.1-1.1.1.jar",
