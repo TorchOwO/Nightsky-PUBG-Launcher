@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "mk12.3",
+  "version": "mk13.0",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
-  "news": "mk12.3 · 말소리가 클수록 머리와 헬멧이 함께 커지고, 말이 잦아들면 원래 크기로 돌아옵니다. 음성에 맞춰 고개를 끄덕이던 동작은 뺐습니다.",
+  "news": "mk13 · 로비에서 원거리 지형을 미리 준비하고 수송기에 탑승하면 바로 출발합니다. M으로 준비 현황을 열고 닫을 수 있습니다. 비행 속도는 3배로 올리고 탑승 자세와 총기 견착 동작을 다듬었습니다.",
   "files": [
     {
       "path": "config/biggerstacks-client.toml",
@@ -244,10 +244,10 @@
       "url": "https://edge.forgecdn.net/files/7361/216/voicechat-forge-1.20.1-2.6.10.jar"
     },
     {
-      "path": "mods/pubgflight-forge-1.20.1-1.5.1.jar",
-      "sha256": "0dfeadd6439d7226adc6fbbbd7e46c565f28d7f6d7de5a4b555a29164a0090de",
-      "bytes": 223304,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/0dfeadd6439d7226adc6fbbbd7e46c565f28d7f6d7de5a4b555a29164a0090de.jar"
+      "path": "mods/pubgflight-forge-1.20.1-1.6.0.jar",
+      "sha256": "bed5310ae742c12dfbb9c9e900616c0332754bc693c00eaa7e5b78dfac7537f5",
+      "bytes": 244503,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/bed5310ae742c12dfbb9c9e900616c0332754bc693c00eaa7e5b78dfac7537f5.jar"
     },
     {
       "path": "mods/mk11-nicknames-forge-1.20.1-1.1.1.jar",
@@ -262,10 +262,10 @@
       "bytes": 74087
     },
     {
-      "path": "mods/nightsky-lobby-1.20.1-1.2.0-client.jar",
-      "sha256": "99466dfaaef6ba198ce583e7ecf05a0e6d5823c0a116c7f692fa09964b7340b3",
-      "bytes": 13777,
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/99466dfaaef6ba198ce583e7ecf05a0e6d5823c0a116c7f692fa09964b7340b3.jar"
+      "path": "mods/nightsky-lobby-1.20.1-1.3.1-client.jar",
+      "sha256": "1736febf5a92d9aa542350fec41482766f67917b7a6342a765d7081710b6fc65",
+      "bytes": 40251,
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/1736febf5a92d9aa542350fec41482766f67917b7a6342a765d7081710b6fc65.jar"
     },
     {
       "path": "mods/talking-heads-1.1.3+1.20.1+forge.jar",
