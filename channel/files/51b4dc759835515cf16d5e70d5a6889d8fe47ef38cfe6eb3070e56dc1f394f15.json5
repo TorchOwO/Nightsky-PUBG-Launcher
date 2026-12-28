@@ -1,0 +1,11 @@
+{
+  "enableMod": true,
+  "useSimpleVoiceChat": true,
+  "usePlasmoVoice": true,
+  "removedVolume": 0.10,
+  "scaleX": 0.25,
+  "scaleY": 0.25,
+  "scaleZ": 0.25,
+  "helmetHideWhileTalking": false,
+  "helmetShowDelay": 0.15
+}
