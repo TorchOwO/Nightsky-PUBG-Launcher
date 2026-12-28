@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "mk12.0",
+  "version": "mk12.1",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
-  "news": "mk12 · 경기 종료 후 탈락자도 부활해 전원 무적으로 경기장에 남습니다. 운영자가 /match lobby로 복귀시키면 다음 경기장을 준비합니다. 로비에서 M키로 준비 지도를 열고 닫을 수 있습니다. 경기장에서는 기존 전술 지도와 팀 핑을 사용합니다.",
+  "news": "mk12.1 · 탈락 후 생존 팀원 반경 15블록 안에서 관전합니다. 벽을 통과할 수 없으며 팀 전멸 시 자유 관전으로 전환됩니다. 좌클릭과 우클릭으로 팀원을 바꾸고 F로 팀원 곁에 복귀하세요.",
   "files": [
     {
       "path": "config/biggerstacks-client.toml",
@@ -256,10 +256,10 @@
       "bytes": 22963
     },
     {
-      "path": "mods/mk11-match-forge-1.20.1-1.0.0.jar",
-      "sha256": "ac90d3fb83ee6f3f1ca3a887c09a8ef7ef86dd1ac9efd5eaa989297d44865e47",
-      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/ac90d3fb83ee6f3f1ca3a887c09a8ef7ef86dd1ac9efd5eaa989297d44865e47.jar",
-      "bytes": 52573
+      "path": "mods/mk11-match-forge-1.20.1-1.1.0-rc1.jar",
+      "sha256": "417f0e88125b1d200af377f29b66951f68806694354ce0cd098465f637caaf8e",
+      "url": "https://raw.githubusercontent.com/TorchOwO/Nightsky-PUBG-Launcher/codex/night-sky-launcher/channel/files/417f0e88125b1d200af377f29b66951f68806694354ce0cd098465f637caaf8e.jar",
+      "bytes": 74087
     },
     {
       "path": "mods/nightsky-lobby-1.20.1-1.2.0-client.jar",
