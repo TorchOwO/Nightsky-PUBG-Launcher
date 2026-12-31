@@ -16,6 +16,11 @@ function check(response,label) {
     if(label==='Minecraft') throw Error('Minecraft 인증을 완료하지 못했습니다. 서버 상태와 런처 앱의 Minecraft API 승인을 확인해 주세요.')
     throw Error(label+' 인증 실패 · 계정 권한과 네트워크 연결을 확인해 주세요.')
 }
+function appearance(skin) {
+    const match=/^https?:\/\/textures\.minecraft\.net\/texture\/([a-f0-9]{32,64})$/i.exec(skin?.url)
+    if (!match) return null
+    return {url:'https://textures.minecraft.net/texture/'+match[1],variant:skin.variant==='SLIM'?'SLIM':'CLASSIC'}
+}
 async function authenticate(access,service=MicrosoftAuth,now=Date.now()) {
     // Same Xbox Live → XSTS → Minecraft Services chain as MRS authmanager.js.
     const xbox=check(await service.getXBLToken(access),'Xbox Live')
@@ -24,7 +29,8 @@ async function authenticate(access,service=MicrosoftAuth,now=Date.now()) {
     if(!mc.access_token) throw Error('Minecraft 로그인 세션을 발급받지 못했습니다.')
     const profile=check(await service.getMCProfile(mc.access_token),'Java Edition 프로필')
     if(!/^[a-zA-Z0-9_]{1,16}$/.test(profile.name||'')||!/^[\da-f]{32}$/i.test(profile.id||'')) throw Error('유효한 Java Edition 프로필이 필요합니다.')
-    return {id:profile.id,name:profile.name,token:mc.access_token,xuid:xsts.DisplayClaims?.xui?.[0]?.xid,
+    const skin=Array.isArray(profile.skins)?appearance(profile.skins.find(s=>s?.state==='ACTIVE')):null
+    return {id:profile.id,name:profile.name,skin,token:mc.access_token,xuid:xsts.DisplayClaims?.xui?.[0]?.xid,
         expires:now+Math.min(86400,Number(mc.expires_in)||0)*1000}
 }
 function encryptedStore(base) {
@@ -54,7 +60,7 @@ function microsoft(base,clientId,parent,deps={}) {
     const exchange=deps.exchange||oauth.exchange
     const services=deps.services||MicrosoftAuth
     const now=deps.now||Date.now
-    let session
+    let session,skin=null
     async function stored() {
         const data=await store.load()
         return data?.clientId===id && data.refresh ? data : null
@@ -69,10 +75,16 @@ function microsoft(base,clientId,parent,deps={}) {
         }
         if (grant.refresh) await store.save({clientId:id,refresh:grant.refresh})
         const current=await authenticate(grant.access,services,now())
-        if (grant.refresh) await store.save({clientId:id,refresh:grant.refresh,name:current.name})
+        skin=current.skin
+        if (grant.refresh) await store.save({clientId:id,refresh:grant.refresh,name:current.name,...(skin?{skin}:{})})
         session=current
         return current
     }
-    return {login,remembered:async()=>(await stored())?.name||'',logout:async()=>{session=null;await store.clear()}}
+    async function remembered(){
+        const saved=await stored()
+        skin=appearance(saved?.skin)
+        return saved?.name||''
+    }
+    return {login,remembered,skin:()=>skin,logout:async()=>{session=null;skin=null;await store.clear()}}
 }
 module.exports={microsoft,authenticate}

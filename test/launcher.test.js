@@ -26,11 +26,30 @@ const a=file('mods/a.jar','first'),b=file('mods/b.jar','second')
 const cfg=file('config/test.json','{}',true)
 const manifest=(...list)=>({...published,files:list})
 const install=(root,m)=>sync(root,m,()=>{},url=>files.get(url))
-test('real mk10 channel, all locally hosted bytes pinned',async()=>{
+test('mk13.1 channel includes only the release companion and pinned local assets',async()=>{
     const m=validate(published)
-    assert.equal(m.files.filter(f=>f.path.startsWith('mods/')).length,31)
+    assert.equal(m.version,'mk13.1')
+    assert.equal(m.files.filter(f=>f.path.startsWith('mods/')).length,34)
+    assert.ok(!m.files.some(f=>f.path.toLowerCase().startsWith('mods/journeymap-teams-')))
+    assert.ok(m.files.some(f=>f.path==='mods/journeymap-1.20.1-5.10.3-forge.jar'))
+    assert.ok(!m.files.some(f=>f.path.startsWith('mods/TeamsHUDPlus-')))
+    const lobby=m.files.filter(f=>f.path.startsWith('mods/nightsky-lobby-'))
+    assert.deepEqual(lobby.map(f=>f.path),['mods/nightsky-lobby-1.20.1-1.3.4-client.jar'])
+    assert.equal(lobby[0].sha256,'804b11c417f992f704975ee3d9292a5e501e2cabca4c1244b4ca1c4ca41a7c88')
+    assert.deepEqual(m.files.filter(f=>f.path.startsWith('mods/pubgflight-')).map(f=>f.path),
+        ['mods/pubgflight-forge-1.20.1-1.6.0.jar'])
+    assert.equal(m.files.find(f=>f.path.startsWith('mods/pubgflight-')).sha256,
+        'bed5310ae742c12dfbb9c9e900616c0332754bc693c00eaa7e5b78dfac7537f5')
+    const dh=m.files.filter(f=>/^mods\/DistantHorizons-/i.test(f.path))
+    assert.equal(dh.length,1)
+    assert.equal(dh[0].path,'mods/DistantHorizons-3.5.0-1.20.1-fabric-forge.jar')
+    assert.equal(dh[0].sha256,'d8adb1a878accf5dee73e5b2c6899a98d1396f40e21f252d649a79d499546633')
+    const animations=m.files.filter(f=>/^mods\/SmoothPlayerAnimations/i.test(f.path))
+    assert.equal(animations.length,1)
+    assert.equal(animations[0].path,'mods/SmoothPlayerAnimations_Forge_1.20.1_2.1.0.jar')
+    assert.equal(animations[0].url,'https://cdn.modrinth.com/data/ZdlGpqTS/versions/u1V36u4f/'+path.basename(animations[0].path))
     const own=m.files.filter(f=>f.url.startsWith(ROOT))
-    assert.equal(own.filter(f=>!f.default).length,3)
+    assert.equal(own.filter(f=>!f.default).length,6)
     for (const f of own) assert.equal(sha(await fs.readFile('channel/'+f.url.slice(ROOT.length))),f.sha256)
 })
 test('fresh install, no-op, repair and preserve personal settings',async t=>{
@@ -44,6 +63,35 @@ test('fresh install, no-op, repair and preserve personal settings',async t=>{
     assert.equal(await fs.readFile(path.join(root,a.path),'utf8'),'first')
     assert.equal(await fs.readFile(path.join(root,cfg.path),'utf8'),'user')
     assert.equal(await fs.readFile(path.join(root,'options.txt'),'utf8'),'user')
+})
+test('back up old DH multiplayer data once, retain settings, new data and local saves',async t=>{
+    const root=await workspace(t)
+    const before=file('mods/DistantHorizons-2.4.5-b.jar','old')
+    const after=file('mods/DistantHorizons-3.5.0.jar','new')
+    const settings=file('config/DistantHorizons.toml','personal',true)
+    await install(root,manifest(before,settings))
+    const db='Distant_Horizons_server_data/test/db.sqlite'
+    for(const [name,value] of [[db,'terrain'],[db+'-wal','pending'],['saves/myworld/level.dat','level']]) {
+        await fs.mkdir(path.dirname(path.join(root,name)),{recursive:true})
+        await fs.writeFile(path.join(root,name),value)
+    }
+    const upgrade=manifest(after)
+    await assert.rejects(sync(root,upgrade,()=>{},()=>Buffer.from('bad')),/SHA-256/)
+    const read=(base,name)=>fs.readFile(path.join(base,name),'utf8')
+    assert.equal(await read(root,db),'terrain')
+    const {terrainBackup:backup}=await install(root,upgrade)
+    assert.equal(await read(backup,db),'terrain')
+    assert.equal(await read(backup,db+'-wal'),'pending')
+    assert.equal(await read(backup,'DistantHorizons.toml'),'personal')
+    assert.equal(await read(root,settings.path),'personal')
+    assert.equal(await read(root,'saves/myworld/level.dat'),'level')
+    await assert.rejects(read(root,db),{code:'ENOENT'})
+    await assert.rejects(read(root,before.path),{code:'ENOENT'})
+    await fs.mkdir(path.dirname(path.join(root,db)),{recursive:true})
+    await fs.writeFile(path.join(root,db),'fresh')
+    assert.equal((await install(root,upgrade)).terrainBackup,undefined)
+    assert.equal(await read(root,db),'fresh')
+    assert.equal(await read(backup,db),'terrain')
 })
 test('a failed update never replaces the working pack',async t=>{
     const root=await workspace(t)
@@ -81,6 +129,16 @@ test('safe typed server addresses and Quick Play args',()=>{
     const opts=launchOptions({root:'game',java:'java'}, {memory:6,server:'test.example:25567'}, {id:'a'.repeat(32),name:'sample',token:'local-test'})
     assert.deepEqual(opts.extraMCArgs,['--quickPlayMultiplayer','test.example:25567'])
     assert.equal(opts.maxMemory,6144)
+})
+test('the client requests only Shenandoah and keeps the selected heap size',()=>{
+    const session={id:'c'.repeat(32),name:'QA',token:'test-only'}
+    for (const memory of [4,6,10]) {
+        const opts=launchOptions({root:'game',java:'java'},{memory,server:'test.example:25565'},session)
+        assert.deepEqual(opts.extraJVMArgs.filter(a=>/^-XX:\+Use\w+GC$/.test(a)),['-XX:+UseShenandoahGC'])
+        assert.equal(opts.minMemory,1024)
+        assert.equal(opts.maxMemory,memory*1024)
+        assert.ok(opts.extraJVMArgs.includes('-Dfile.encoding=UTF-8'))
+    }
 })
 test('modern server status receives split packets and reports counts',async t=>{
     const server=net.createServer(s=>s.once('data',()=>{

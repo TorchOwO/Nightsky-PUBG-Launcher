@@ -62,15 +62,25 @@ async function get(url, limit, digest) {
         }
     }
 }
+function selectChannel(remote) {
+    const bundled=validate(require('../channel/stable.json'))
+    const current=validate(remote)
+    // The installer can ship a pack before the global update channel catches up.
+    const parse=v=>/^mk(\d+)\.(\d+)$/.exec(v)?.slice(1).map(Number)
+    const [major,minor]=parse(bundled.version)
+    const online=parse(current.version)
+    if(!online||online[0]<major||(online[0]===major&&online[1]<minor)) return bundled
+    return current
+}
 async function channel() {
-    return validate(JSON.parse((await get(ROOT + 'stable.json',512*1024)).toString('utf8')))
+    return selectChannel(JSON.parse((await get(ROOT + 'stable.json',512*1024)).toString('utf8')))
 }
 function serverInfo(data) {
     const s=data?.servers?.find(item=>item.id==='nightsky-mk11')
     if(!s || !s.mainServer || s.autoconnect!==true || s.minecraftVersion!=='1.20.1' ||
         s.forgeVersion!=='47.4.10' || s.modpack!=='stable.json' || typeof s.address!=='string')
         throw Error('mk11 서버 배포 설정을 확인해 주세요.')
-    return {address:s.address,clientId:require('./oauth').clientId(data.microsoftClientId)}
+    return {clientId:require('./oauth').clientId(data.microsoftClientId)}
 }
 async function distribution() {
     return serverInfo(JSON.parse((await get(ROOT+'distribution.json',16384)).toString('utf8')))
@@ -95,6 +105,34 @@ async function pool(items, fn, count=4) {
         }
     }))
     if (error) throw error
+}
+// Keep the old multiplayer SQLite files (including WAL/SHM) together.
+// This runs once on a managed 2.x -> 3.x transition, before the new jar can load.
+async function backupTerrain(base,stale,next,undo) {
+    if (!stale.some(f=>/^mods\/DistantHorizons-2\./i.test(f.path)) ||
+        !next.files.some(f=>/^mods\/DistantHorizons-3\./i.test(f.path))) return
+    const name='Distant_Horizons_server_data'
+    const cache=await safe(base,name)
+    const config=await safe(base,'config/DistantHorizons.toml')
+    const db=await stat(cache), settings=await stat(config)
+    if (!db && !settings) return
+    if ((db && !db.isDirectory()) || (settings && !settings.isFile()))
+        throw Error('Distant Horizons 지형 데이터와 설정 경로를 확인해 주세요.')
+    const dir=await safe(base,'.nightsky-backups')
+    await fs.mkdir(dir,{recursive:true})
+    const folder=await fs.mkdtemp(path.join(dir,'dh-2-'))
+    undo.push(()=>fs.rmdir(folder))
+    if (settings) {
+        const copy=path.join(folder,'DistantHorizons.toml')
+        await fs.copyFile(config,copy,fs.constants.COPYFILE_EXCL)
+        undo.push(()=>fs.unlink(copy))
+    }
+    if (db) {
+        const saved=path.join(folder,name)
+        await fs.rename(cache,saved)
+        undo.push(()=>fs.rename(saved,cache))
+    }
+    return folder
 }
 async function sync(base, manifest, progress=()=>{}, download=get) {
     const m = validate(manifest)
@@ -135,7 +173,9 @@ async function sync(base, manifest, progress=()=>{}, download=get) {
         await fs.writeFile(temp,JSON.stringify(m))
         pending.push({dest:record,temp})
         const undo=[]
+        let terrainBackup
         try {
+            terrainBackup=await backupTerrain(base,stale,m,undo)
             for (const {dest,temp} of pending) {
                 await fs.mkdir(path.dirname(dest),{recursive:true})
                 if (await stat(dest)) {
@@ -155,10 +195,11 @@ async function sync(base, manifest, progress=()=>{}, download=get) {
             throw err
         }
         await fs.rm(stage,{recursive:true,force:true})
-        return {changed,mods:m.files.filter(f=>isMod(f.path)).length,version:m.version}
+        return {changed,mods:m.files.filter(f=>isMod(f.path)).length,version:m.version,
+            ...(terrainBackup ? {terrainBackup} : {})}
     } catch(e) {
         if (!e.keep) await fs.rm(stage,{recursive:true,force:true})
         throw e
     }
 }
-module.exports={channel,sync,validate,sha,REPO,ROOT,get,distribution,serverInfo}
+module.exports={channel,selectChannel,sync,validate,sha,REPO,ROOT,get,distribution,serverInfo}

@@ -6,11 +6,19 @@ asar: true
 compression: normal
 files:
   - sky/**/*
+  - "!sky/landscape.js"
+  - channel/stable.json
+  - channel/distribution.json
+  - app/assets/js/ipcconstants.js
   - app/assets/js/serverstatus.js
   - app/assets/js/quickplay.js
   - app/assets/fonts/Pretendard-Black.ttf
   - app/assets/fonts/Pretendard-Bold.ttf
   - app/assets/fonts/Pretendard-Medium.ttf
+  - app/assets/fonts/Pretendard-Regular.ttf
+  - app/assets/images/icons/settings.svg
+  - app/assets/images/icons/home.svg
+  - app/assets/images/icons/github-mark-white.svg
   - LICENSE.txt
   - package.json
   - "!**/node_modules/**/{test,tests,example,examples}/**"
@@ -23,6 +31,7 @@ win:
     - target: nsis
       arch: [x64]
 nsis:
+  include: build-resources/nightsky-uninstall.nsh
   oneClick: false
   perMachine: false
   allowElevation: false

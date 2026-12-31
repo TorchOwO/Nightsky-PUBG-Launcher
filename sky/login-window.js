@@ -1,6 +1,6 @@
 'use strict'
 const {randomBytes,createHash}=require('node:crypto')
-const {REDIRECT,AUTHORITY}=require('./oauth')
+const {REDIRECT,AUTHORITY,mrsClientId}=require('./oauth')
 function authorization(clientId) {
     const verifier=randomBytes(48).toString('base64url')
     const state=randomBytes(24).toString('base64url')
@@ -26,10 +26,12 @@ function loginWindow(parent,clientId) {
     const request=authorization(clientId)
     return new Promise((resolve,reject)=>{
         const popup=new BrowserWindow({parent,modal:true,width:530,height:720,show:false,
-            title:'Microsoft 로그인',autoHideMenuBar:true,backgroundColor:'#fff',
+            title:clientId===mrsClientId?'NightSky · Microsoft 로그인 (MRS Launcher 앱 ID)':'NightSky · Microsoft 로그인',
+            autoHideMenuBar:true,backgroundColor:'#fff',
             webPreferences:{sandbox:true,nodeIntegration:false,contextIsolation:true,webSecurity:true,
                 partition:'nightsky-login-'+randomBytes(12).toString('hex')}})
         const wc=popup.webContents
+        popup.on('page-title-updated',e=>e.preventDefault())
         wc.session.setPermissionRequestHandler((_wc,_perm,reply)=>reply(false))
         wc.setWindowOpenHandler(()=>({action:'deny'}))
         let finished=false

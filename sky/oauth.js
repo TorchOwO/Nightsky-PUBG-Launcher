@@ -1,6 +1,10 @@
 'use strict'
 const AUTHORITY='https://login.microsoftonline.com/consumers/oauth2/v2.0/'
 const REDIRECT='https://login.microsoftonline.com/common/oauth2/nativeclient'
+const mrsClientId=clientId(require('../app/assets/js/ipcconstants').AZURE_CLIENT_ID)
+function effectiveClientId(published='') {
+    return clientId(published)||clientId(require('../channel/distribution.json').microsoftClientId)||mrsClientId
+}
 function clientId(value) {
     if(typeof value!=='string') throw Error('Microsoft 앱 ID 형식을 확인해 주세요.')
     const id=value.trim().toLowerCase()
@@ -29,4 +33,4 @@ async function exchange(id,grant,request=fetch) {
     if(!data.access_token || data.error) throw Error('Microsoft 인증에 실패했습니다. 앱 ID와 데스크톱 리디렉션 URI를 확인해 주세요.')
     return {access:data.access_token,refresh:data.refresh_token||grant.refresh}
 }
-module.exports={AUTHORITY,REDIRECT,clientId,exchange}
+module.exports={AUTHORITY,REDIRECT,clientId,exchange,mrsClientId,effectiveClientId}

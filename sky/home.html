@@ -2,71 +2,195 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://textures.minecraft.net/texture/; font-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>밤하늘 배그</title>
+  <link rel="preload" href="night-drop.png" as="image">
   <link rel="stylesheet" href="home.css">
-  <script defer src="landscape.js"></script>
+  <script defer src="avatar.js"></script>
+  <link rel="stylesheet" href="keys.css">
+  <script defer src="keys-ui.js"></script>
   <script defer src="home.js"></script>
 </head>
 <body>
+  <header>
+    <span>밤하늘 배그 런처</span>
+    <button id="min" aria-label="최소화" title="최소화"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button>
+    <button id="max" aria-label="최대화" title="최대화"><svg viewBox="0 0 12 12"><path id="maxIcon" d="M1.5 1.5h9v9h-9z"/></svg></button>
+    <button id="close" aria-label="닫기" title="닫기"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M1 11L11 1"/></svg></button>
+  </header>
   <main>
-    <canvas id="night" aria-hidden="true"></canvas>
-    <header>
-      <div class="logo"><img src="mark.svg" width="35" alt="">NIGHTSKY <span>LAUNCHER</span></div>
-      <button id="account"><i class="ms"></i><span id="user">Microsoft 로그인</span></button>
-      <button id="settings" class="icon" aria-label="설정" title="설정"><svg viewBox="0 0 24 24"><path d="M9.5 3 10 1.9h4L14.8 4l2 .9 2.2-.7 2 3.4-1.6 1.9v4.8l1.6 2-2 3.4-2.3-.7-2 .9L14 22h-4l-.8-2.1-2-.9-2.2.7-2-3.4 1.6-1.9V9.6L3 7.7l2-3.4 2.2.7 2-.9z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
-      <em></em>
-      <button id="min" class="icon" aria-label="최소화" title="최소화"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-      <button id="close" class="icon" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-    </header>
-    <article>
-      <div class="eyebrow">MINECRAFT <b></b> BATTLE ROYALE</div>
-      <h1>밤하늘 배그</h1>
-      <button id="server" title="서버 상태 새로 고침"><span class="led"></span><strong>MK11</strong><span id="online">서버 확인 중</span><svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1 0 8m0-13v6h6"/></svg></button>
-    </article>
-    <div id="chips"><span>Minecraft <b>1.20.1</b></span><i></i><span>Forge <b>47.4.10</b></span><i></i><span id="count">mk10</span></div>
-    <div class="utilities">
-      <button id="verify" title="Java, Forge와 모드 파일 설치 또는 복구"><svg viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>파일 검사</button>
-      <button id="folder" title="게임 폴더 열기"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM3 10h18"/></svg>게임 폴더</button>
-    </div>
-  </main>
-  <footer>
-    <progress id="meter" value="0" max="100" hidden></progress>
-    <div class="news" aria-live="polite">
-      <div id="newsTitle"><span id="headline">업데이트 소식</span><span id="pack"></span></div>
-      <p id="news">GitHub에서 최신 모드팩을 확인하고 있어요.</p>
-      <p id="hint"></p>
-    </div>
-    <div class="go">
-      <button type="button" id="play"><svg viewBox="0 0 24 24"><path d="M5 3q0-2 2-1l15 9q1.5 1 0 2l-15 9q-2 1-2-1Z"/></svg><span id="playText">플레이</span></button>
-      <button id="upgrade" hidden>런처 업데이트</button>
-    </div>
-  </footer>
-  <dialog id="preferences">
-    <form id="prefs">
-      <div class="bar"><h2>런처 설정</h2><button type="button" data-back class="icon" aria-label="닫기">×</button></div>
-      <label for="host">mk11 서버 주소</label>
-      <input id="host" type="text" maxlength="258" autocomplete="off" spellcheck="false" placeholder="play.example.com:25565">
-      <small>처음 한 번 저장하면 플레이할 때 이 서버에 접속합니다.</small>
-      <label for="memory">게임 메모리 <output id="mem"></output></label>
-      <input id="memory" type="range" min="4" max="16" step="1" value="6">
-      <small>일반적인 환경에서는 6GB를 권장합니다.</small>
-      <details id="operator">
-        <summary>운영자용 Microsoft 앱 설정</summary>
-        <label for="clientId">공개 클라이언트 ID</label>
-        <input autocomplete="off" spellcheck="false" maxlength="36" id="clientId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
-        <small>이 PC에서만 사용합니다. 비밀 키는 입력하지 마세요.</small>
-        <button type="button" class="guide" id="guide">앱 등록과 승인 안내 열기 ↗</button>
-      </details>
+    <section id="landing" aria-label="홈">
+      <div id="upper">
+        <button id="seal" aria-label="런처 정보" title="런처 정보"><img src="mark.svg" width="52" height="52" alt=""></button>
+        <aside>
+          <button id="account" class="avatar" aria-label="Microsoft 로그인">
+            <span id="user">Microsoft 로그인</span>
+            <canvas width="168" height="168" aria-hidden="true"></canvas>
+            <span id="avatarEdit">로그인</span>
+          </button>
+          <nav aria-label="바로가기">
+            <button id="settings" class="tool" aria-label="설정"><i class="cog"></i></button>
+            <button id="openKeys" class="tool" aria-label="조작키 설명서"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M5 12h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M8 15h8"/></svg></button>
+            <hr>
+            <button id="home" class="tool" aria-label="밤하늘 배그 소식"><i class="house"></i></button>
+            <button id="folder" class="tool" aria-label="게임 폴더"><svg viewBox="0 0 24 24"><path d="M2 19V5h8l2 3h10v11Z M2 11h20"/></svg></button>
+            <button id="repository" class="tool" aria-label="GitHub"><i class="github"></i></button>
+            <button id="verify" class="tool" aria-label="파일 검사"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q1 8 9 11 8-3 9-11V6ZM8 12l3 3 5-6"/></svg></button>
+          </nav>
+        </aside>
+      </div>
+      <div id="lower">
+        <div class="stats">
+          <button id="server" title="서버 상태 새로 고침"><strong id="serverLabel">서버</strong><span id="online">확인 중</span></button>
+          <i class="divider"></i>
+          <button id="mojang" aria-describedby="services"><strong>MOJANG 상태</strong><i class="dot"></i><span id="services" role="tooltip">확인 중</span></button>
+        </div>
+        <div class="launch">
+          <div id="launchActions">
+            <button id="play" disabled><span id="playText">PLAY</span></button>
+            <i class="divider"></i>
+            <span id="fixedPack" title="서버 자동 접속">·&nbsp; 밤하늘 배그 (Minecraft 1.20.1)</span>
+          </div>
+          <div id="preparing" aria-live="polite" hidden>
+            <div><span id="step">준비 중</span><span id="percent"></span></div>
+            <progress id="meter" max="100" value="0"></progress>
+            <small id="detail"></small>
+          </div>
+        </div>
+      </div>
+      <button id="newsButton" aria-expanded="false" aria-controls="article">
+        <svg viewBox="0 0 25 14"><path d="M1 13 12.5 1 24 13"/></svg><span>NEWS</span>
+      </button>
+      <article id="article" aria-label="업데이트 소식" inert>
+        <div>
+          <p id="edition"></p>
+          <h1>밤하늘 배그 업데이트</h1>
+          <p id="news"></p>
+          <small id="source"></small>
+          <button id="openMods">모드 목록 보기</button>
+        </div>
+      </article>
+      <div id="notice" role="status" hidden><span id="noticeText"></span><button id="dismiss" aria-label="알림 닫기">×</button></div>
+    </section>
+    <form id="preferences" hidden aria-label="설정">
+      <aside class="sidebar">
+        <h2>설정</h2>
+        <nav aria-label="설정 항목">
+          <button type="button" data-tab="profile">계정</button>
+          <button type="button" data-tab="minecraft">마인크래프트</button>
+          <button type="button" data-tab="keybinds">조작키</button>
+          <button type="button" data-tab="mods">모드</button>
+          <button type="button" data-tab="java">Java</button>
+          <button type="button" data-tab="launcher">런처</button>
+          <hr>
+          <button type="button" data-tab="about">정보</button>
+          <button type="button" data-tab="updates">업데이트</button>
+          <hr class="spacer">
+          <button type="submit" id="save">완료</button>
+          <button type="button" id="cancel">취소</button>
+        </nav>
+      </aside>
+      <div id="pages">
+        <section id="profile">
+          <h2>계정 설정</h2>
+          <p>Minecraft Java Edition에 사용할 계정을 관리합니다.</p>
+          <h3 class="row"><span><i class="ms"></i>Microsoft</span><button type="button" id="authAction">+ Microsoft 로그인</button></h3>
+          <div class="identity">
+            <canvas width="280" height="280" aria-hidden="true"></canvas>
+            <div><small id="playerLabel">Minecraft Java Edition</small><p id="player"></p><small id="explain"></small></div>
+          </div>
+          <p id="authHint"></p>
+          <button type="button" id="setup" hidden>운영자 설정</button>
+        </section>
+        <section id="minecraft" hidden>
+          <h2>마인크래프트 설정</h2>
+          <p>PLAY를 누르면 Java Edition을 실행하고 경기 서버에 자동으로 접속합니다.</p>
+          <h3>밤하늘 배그</h3>
+          <p>Minecraft 1.20.1 · Forge 47.4.10 · Java 17</p>
+          <h3>게임 파일</h3>
+          <p>파일 검사를 실행하면 누락되거나 손상된 모드를 다시 설치합니다.</p>
+          <div class="row"><button type="button" id="openGame">게임 폴더 열기</button><button type="button" id="repair">파일 검사</button></div>
+        </section>
+        <section id="keybinds" hidden aria-labelledby="guideTitle">
+          <div class="row">
+            <h2 id="guideTitle">조작키 설명서</h2>
+            <button type="button" id="resetKeys" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.5 11A9 9 0 1 1 6 19"/></svg>
+              배그 기본 조작키로 초기화
+            </button>
+          </div>
+          <p id="keySummary" role="status"></p>
+          <nav id="keyTabs" aria-label="조작키 분류"></nav>
+          <div id="keyList" tabindex="0" aria-label="조작키 비교">
+            <table>
+              <thead><tr><th scope="col">동작</th><th scope="col" id="currentKeyLabel">내 키</th><th scope="col">배그 기본값</th></tr></thead>
+              <tbody id="keyRows"></tbody>
+            </table>
+          </div>
+          <div id="keyHint"></div>
+        </section>
+        <section id="mods" hidden>
+          <h2>모드</h2>
+          <p>게임 시작 전에 자동으로 설치하거나 업데이트할 모드 목록입니다.</p>
+          <h3 class="row"><span id="pack"></span><span id="count"></span></h3>
+          <ul id="modList"></ul>
+        </section>
+        <section id="java" hidden>
+          <h2>Java 설정</h2>
+          <p>게임 실행에 사용할 메모리 용량을 설정합니다.</p>
+          <div class="game"><img src="mark.svg" width="50" alt=""><div><b>밤하늘 배그 (Minecraft 1.20.1)</b><p>Forge 47.4.10 · Java 17</p></div></div>
+          <h3>메모리</h3>
+          <div class="row">
+            <div class="slider">
+              <label for="memory">최대 RAM</label>
+              <input id="memory" type="range" min="4" max="16" step="1" value="6">
+              <output id="mem" for="memory">6.0G</output>
+            </div>
+            <div class="ram"><small>전체</small><span id="total"></span><small>사용 가능</small><span id="free"></span></div>
+          </div>
+          <p>기본 메모리는 6GB입니다. 변경한 설정은 다음 게임 실행부터 적용됩니다.</p>
+        </section>
+        <section id="launcher" hidden>
+          <h2>런처 설정</h2>
+          <p>런처의 실행 방식과 Microsoft 앱 정보를 확인합니다.</p>
+          <h3>시작 화면</h3>
+          <p>런처를 열면 홈이 바로 표시됩니다. 서버 상태는 1분마다 갱신됩니다.</p>
+          <h3>Microsoft 로그인</h3>
+          <p id="provider"></p>
+          <div id="operator" hidden>
+            <label for="clientId">공개 클라이언트 ID</label>
+            <input autocomplete="off" spellcheck="false" maxlength="36" id="clientId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+            <small>이 PC에만 적용됩니다. 비밀 키는 입력하지 마세요.</small>
+          </div>
+          <button type="button" id="guide">앱 등록과 승인 안내 열기 ↗</button>
+        </section>
+        <section id="about" hidden>
+          <h2>정보</h2>
+          <p id="version"></p>
+          <div class="game"><img src="mark.svg" width="50" alt=""><div><b>밤하늘 배그</b><p>NightSky Launcher · TorchOwO</p></div></div>
+          <h3>프로젝트</h3>
+          <p>Helios Launcher와 MRS Launcher를 기반으로 제작했습니다.</p>
+          <button type="button" id="github">GitHub 열기 ↗</button>
+        </section>
+        <section id="updates" hidden>
+          <h2>업데이트</h2>
+          <p>GitHub에서 런처와 모드팩의 새 버전을 확인합니다.</p>
+          <h3 class="row"><span id="current"></span><button type="button" id="refresh">다시 확인</button></h3>
+          <p id="updateState"></p>
+          <button type="button" id="upgrade" hidden>런처 업데이트</button>
+          <h3 id="release"></h3>
+          <p id="changes"></p>
+        </section>
+      </div>
       <p id="prefError" role="alert"></p>
-      <div class="bar bottom"><small id="version"></small><button type="submit" class="gold" id="save">저장</button></div>
     </form>
-  </dialog>
-  <dialog id="profile">
-    <div class="bar"><h2 id="authTitle">Microsoft 계정</h2><button data-back class="icon" aria-label="닫기">×</button></div>
-    <p id="explain"></p>
-    <div class="bar"><button class="guide" id="setup">운영자 설정</button><button class="gold" id="authAction">확인</button></div>
-  </dialog>
+    <dialog id="confirmKeys" aria-labelledby="resetTitle" aria-describedby="resetInfo">
+      <h2 id="resetTitle">배그 기본 조작키로 초기화할까요?</h2>
+      <p id="resetInfo"></p>
+      <p>현재 설정을 게임 폴더의 <b>.nightsky-backups</b>에 백업한 후 바로 적용합니다. 그래픽, 사운드와 그 밖의 개인 설정은 유지됩니다.</p>
+      <div><button type="button" id="cancelReset" autofocus>취소</button><button type="button" id="applyReset">초기화</button></div>
+    </dialog>
+  </main>
 </body>
 </html>

@@ -2,7 +2,7 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const {clientId,REDIRECT,exchange}=require('../sky/oauth')
+const {clientId,REDIRECT,exchange,effectiveClientId,mrsClientId}=require('../sky/oauth')
 const {authorization,callback}=require('../sky/login-window')
 const {microsoft,authenticate}=require('../sky/auth')
 const {launchOptions}=require('../sky/game')
@@ -26,6 +26,25 @@ function fixture() {
     }
     return {deps,calls,elapsed:()=>{time+=601000},saved:()=>remembered}
 }
+test('clean installs can begin Microsoft sign-in when the GitHub app ID is blank',async()=>{
+    assert.ok(mrsClientId)
+    assert.equal(mrsClientId,require('../app/assets/js/ipcconstants').AZURE_CLIENT_ID)
+    assert.equal(effectiveClientId(),mrsClientId)
+    assert.equal(effectiveClientId(serverInfo({...distro,microsoftClientId:''}).clientId),mrsClientId)
+    const request=new URL(authorization(effectiveClientId()).url)
+    assert.equal(request.searchParams.get('client_id'),mrsClientId)
+    assert.equal(request.searchParams.get('redirect_uri'),REDIRECT)
+    assert.equal(request.searchParams.has('client_secret'),false)
+    const t=fixture()
+    const login=microsoft('',effectiveClientId(),null,t.deps)
+    assert.equal(await login.remembered(),'')
+    assert.equal((await login.login()).name,'PlayerQA')
+    assert.equal(t.saved().clientId,mrsClientId)
+    const next=microsoft('',effectiveClientId(app),null,t.deps)
+    assert.equal(await next.remembered(),'')
+    assert.equal(effectiveClientId(app),app)
+    assert.throws(()=>effectiveClientId('malformed'))
+})
 test('a separate login attempt always gets fresh PKCE and state',()=>{
     const x=authorization(app), y=authorization(app)
     const url=new URL(x.url)
@@ -104,6 +123,27 @@ test('GitHub distribution enables a registered client and cannot inject executab
     assert.throws(()=>serverInfo({...distro,microsoftClientId:'invalid'}))
     assert.throws(()=>serverInfo({...distro,servers:[{...distro.servers[0],autoconnect:false}]}))
     assert.throws(()=>serverInfo({...distro,servers:[{...distro.servers[0],modpack:'https://example.com/x'}]}))
+})
+test('only the official active texture is exposed to the portrait and survives a restart',async()=>{
+    const t=fixture()
+    const url='https://textures.minecraft.net/texture/'+'a'.repeat(64)
+    const profile={name:'PlayerQA',id:'f'.repeat(32),skins:[
+        {state:'INACTIVE',url:url.replace(/aa$/,'bc')},
+        {state:'ACTIVE',url:url.replace('https:', 'http:'),variant:'SLIM'}
+    ]}
+    t.deps.services.getMCProfile=async()=>({data:profile})
+    const login=microsoft('',app,null,t.deps)
+    await login.login()
+    assert.deepEqual(login.skin(),{url,variant:'SLIM'})
+    const restart=microsoft('',app,null,t.deps)
+    await restart.remembered()
+    assert.deepEqual(restart.skin(),login.skin())
+    await restart.logout()
+    assert.equal(restart.skin(),null)
+    for(const candidate of [url+'?test=1',url.replace('.net/', '.net.example/'),'file:///local/file',undefined]){
+        profile.skins=[{state:'ACTIVE',url:candidate}]
+        assert.equal((await authenticate('ms',t.deps.services)).skin,null)
+    }
 })
 test('no official or CurseForge launcher delegation in shipped JS',()=>{
     for(const file of fs.readdirSync('sky').filter(f=>f.endsWith('.js'))) {

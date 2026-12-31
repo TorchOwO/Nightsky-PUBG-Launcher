@@ -20,7 +20,8 @@ function address(value) {
     if (typeof value!=='string') throw Error('서버 주소가 필요합니다.')
     const m=/^(?:\[([0-9a-f:]+)\]|([^:\s/?#@\\]+))(?::(\d{1,5}))?$/i.exec(value.trim())
     const port=Number(m?.[3]||25565)
-    const host=m && (m[1] || domainToASCII(m[2]))
+    const ascii=m && !m[1] && domainToASCII(m[2])
+    const host=m && (m[1] || (m[2].toLowerCase()===ascii?m[2]:ascii))
     const label=/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i
     if (!host || port < 1 || port>65535 || host.length>253 ||
         (m[1] ? net.isIP(host)!==6 : !host.split('.').every(l=>label.test(l)))) throw Error('주소를 확인해 주세요. 예) play.example.com:25565')
@@ -94,7 +95,7 @@ function launchOptions({root,java,version},settings,session) {
         gamePath:root,version,javaPath:java,launcherName:'NightSky',launcherBrand:'NightSky',
         userType:'msa',gameProfile:{name:session.name,id:session.id},accessToken:session.token,
         minMemory:1024,maxMemory:settings.memory*1024,
-        extraJVMArgs:['-Djdk.net.unixdomain.tmpdir=NUL:', '-Dfile.encoding=UTF-8'],
+        extraJVMArgs:['-XX:+UseShenandoahGC', '-Djdk.net.unixdomain.tmpdir=NUL:', '-Dfile.encoding=UTF-8'],
         extraMCArgs:quickPlay(join),
         extraExecOption:{stdio:'ignore',windowsHide:true},
         spawn:(exe,args,opts)=>spawn(exe,args.map(a=>a==='$'+'{clientid}' ? settings.clientId :
